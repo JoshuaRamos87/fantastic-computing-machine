@@ -140,20 +140,37 @@ test.describe('PWA installability, manifest, service worker & share target', () 
       expect(res.status(), `Offline asset ${assetPath} should return 200`).toBe(200);
     }
 
+    // Verify index.html links content-hashed CSS so old service workers never pair new HTML with stale CSS
+    const stylesheetHrefs = await appPage.evaluate(() =>
+      [...document.querySelectorAll('link[rel="stylesheet"]')].map((el) => el.getAttribute('href') || '')
+    );
+    expect(stylesheetHrefs.some((h) => /^\.\/assets\/styles\.css\?v=[a-f0-9]{8}$/.test(h))).toBe(true);
+    expect(stylesheetHrefs.some((h) => /^\.\/assets\/icons\.css\?v=[a-f0-9]{8}$/.test(h))).toBe(true);
+
     // Verify compiled Tailwind styles and local vector icons actually apply without any CDN
     const styleCheck = await appPage.evaluate(() => {
       const bodyBg = getComputedStyle(document.body).backgroundColor;
+      const icons = [...document.querySelectorAll('i.fa-solid, i.fa-regular, i.fa-brands')];
+      const missingMasks = icons
+        .filter((el) => {
+          const st = getComputedStyle(el);
+          const mask = st.maskImage || st.webkitMaskImage || '';
+          return !mask.includes('data:image/svg+xml');
+        })
+        .map((el) => el.className);
       const brandIcon = document.querySelector('i.fa-brands.fa-x-twitter');
       const iconStyle = brandIcon ? getComputedStyle(brandIcon) : null;
       return {
         bodyBg,
         iconDisplay: iconStyle?.display || '',
         iconMask: iconStyle?.maskImage || iconStyle?.webkitMaskImage || '',
+        missingMasks,
       };
     });
 
     expect(styleCheck.bodyBg).not.toBe('rgba(0, 0, 0, 0)');
     expect(['inline-block', 'block']).toContain(styleCheck.iconDisplay);
     expect(styleCheck.iconMask).toContain('data:image/svg+xml');
+    expect(styleCheck.missingMasks).toEqual([]);
   });
 });

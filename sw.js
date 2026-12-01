@@ -1,10 +1,10 @@
-const CACHE_NAME = 'x-viewer-pwa-v7';
+const CACHE_NAME = 'x-viewer-pwa-v8';
 const APP_SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './assets/styles.css',
-  './assets/icons.css',
+  './assets/styles.css?v=8e9e40d2',
+  './assets/icons.css?v=ac414bbf',
   './assets/fonts/inter-latin-wght-normal.woff2',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -57,7 +57,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static assets (manifest, icons): cache-first with network update
+  // Unversioned stylesheets: network-first so a new index.html never pairs with stale CSS
+  if (url.pathname.endsWith('.css') && !url.searchParams.has('v')) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // Same-origin versioned & static assets (hashed CSS, manifest, fonts, icons): cache-first with network update
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)

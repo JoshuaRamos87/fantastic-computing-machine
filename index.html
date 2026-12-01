@@ -33,8 +33,8 @@
   </script>
 
   <!-- Self-Contained Offline Styles (Compiled Tailwind CSS + Local Inter Font + Local Vector Icons) -->
-  <link rel="stylesheet" href="./assets/styles.css">
-  <link rel="stylesheet" href="./assets/icons.css">
+  <link rel="stylesheet" href="./assets/styles.css?v=8e9e40d2">
+  <link rel="stylesheet" href="./assets/icons.css?v=ac414bbf">
 </head>
 <body class="min-h-screen flex flex-col font-sans bg-[#f7f9fa] dark:bg-xdark text-gray-800 dark:text-gray-100 transition-colors duration-200 antialiased">
 
@@ -3429,58 +3429,79 @@
 
     function buildQuotedPostCard(quotePost, state) {
       const card = document.createElement('div');
-      card.className = "rounded-xl border border-gray-200 dark:border-xborder bg-gray-50/70 dark:bg-xdark/70 p-3.5 sm:p-4 space-y-3";
+      card.className = "rounded-2xl border border-gray-200 dark:border-xborder bg-gray-50/90 dark:bg-xdark/80 p-4 sm:p-5 space-y-3 mt-1";
       card.setAttribute('data-quoted-post-id', quotePost.id);
 
-      const header = document.createElement('div');
-      header.className = "flex flex-wrap items-center justify-between gap-2";
+      // Row 1: Clean Quoted Post label on left + Open Post action on right
+      const topBar = document.createElement('div');
+      topBar.className = "flex items-center justify-between gap-2 pb-2.5 border-b border-gray-200/80 dark:border-xborder/80";
 
-      const authorWrap = document.createElement('div');
-      authorWrap.className = "flex items-center space-x-2 min-w-0";
+      const badge = document.createElement('span');
+      badge.className = "px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 inline-flex items-center space-x-1.5 shrink-0";
+      const qIc = document.createElement('i');
+      qIc.className = "fa-solid fa-quote-left text-[9px]";
+      qIc.setAttribute('aria-hidden', 'true');
+      const qTxt = document.createElement('span');
+      qTxt.textContent = "Quoted Post";
+      badge.append(qIc, qTxt);
+      topBar.appendChild(badge);
+
+      const safeId = String(quotePost.id || '').replace(/\D/g, '');
+      if (safeId) {
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/50 text-xblue border border-blue-200/70 dark:border-blue-800/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition inline-flex items-center space-x-1 shrink-0";
+        const openLbl = document.createElement('span');
+        openLbl.textContent = "Open Post";
+        const openIc = document.createElement('i');
+        openIc.className = "fa-solid fa-arrow-up-right-from-square text-[9px]";
+        openIc.setAttribute('aria-hidden', 'true');
+        openBtn.append(openLbl, openIc);
+        openBtn.onclick = () => openTweetIdInApp(safeId, quotePost.authorHandle);
+        topBar.appendChild(openBtn);
+      }
+
+      card.appendChild(topBar);
+
+      // Row 2: Full-width quoted author row (avatar + display name + handle + timestamp)
+      const authorRow = document.createElement('div');
+      authorRow.className = "flex items-center gap-2.5 min-w-0";
 
       const av = document.createElement('img');
       av.src = isSafeHttpsUrl(quotePost.avatar) ? quotePost.avatar : DEFAULT_AVATAR_URL;
       av.alt = `${quotePost.authorName} avatar`;
-      av.className = "w-6 h-6 rounded-full object-cover bg-gray-200 dark:bg-gray-700 shrink-0";
+      av.className = "w-7 h-7 rounded-full object-cover bg-gray-200 dark:bg-gray-700 border border-gray-200/80 dark:border-gray-700 shrink-0";
       av.onerror = () => {
         if (av.src !== DEFAULT_AVATAR_URL) av.src = DEFAULT_AVATAR_URL;
       };
 
+      const authorMeta = document.createElement('div');
+      authorMeta.className = "flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0 flex-1";
+
       const nameEl = document.createElement('span');
-      nameEl.className = "text-xs font-bold text-gray-900 dark:text-white truncate";
+      nameEl.className = "text-xs sm:text-sm font-bold text-gray-900 dark:text-white leading-tight truncate";
       nameEl.textContent = quotePost.authorName;
 
       const handleEl = document.createElement('span');
       handleEl.className = "text-xs text-gray-500 dark:text-gray-400 truncate";
       handleEl.textContent = `@${quotePost.authorHandle}`;
 
-      const badge = document.createElement('span');
-      badge.className = "px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 inline-flex items-center space-x-1 shrink-0";
-      const qIc = document.createElement('i');
-      qIc.className = "fa-solid fa-quote-left text-[8px]";
-      qIc.setAttribute('aria-hidden', 'true');
-      const qTxt = document.createElement('span');
-      qTxt.textContent = "Quoted Post";
-      badge.append(qIc, qTxt);
+      authorMeta.append(nameEl, handleEl);
 
-      authorWrap.append(av, nameEl, handleEl, badge);
-      header.appendChild(authorWrap);
-
-      const safeId = String(quotePost.id || '').replace(/\D/g, '');
-      if (safeId) {
-        const openBtn = document.createElement('button');
-        openBtn.type = 'button';
-        openBtn.className = "text-[11px] font-semibold text-xblue hover:underline inline-flex items-center space-x-1 shrink-0";
-        openBtn.textContent = "Open Post";
-        openBtn.onclick = () => openTweetIdInApp(safeId, quotePost.authorHandle);
-        header.appendChild(openBtn);
+      const qTsText = formatPostTimestamp(quotePost.createdTimestamp, quotePost.createdAt);
+      if (qTsText) {
+        const qTimeEl = document.createElement('span');
+        qTimeEl.className = "text-[11px] text-gray-400 dark:text-gray-500 whitespace-nowrap";
+        qTimeEl.textContent = `· ${qTsText}`;
+        authorMeta.appendChild(qTimeEl);
       }
 
-      card.appendChild(header);
+      authorRow.append(av, authorMeta);
+      card.appendChild(authorRow);
 
       if (quotePost.text || quotePost.rawText) {
         const body = document.createElement('div');
-        body.className = "text-xs sm:text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words leading-relaxed";
+        body.className = "text-[13px] sm:text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words leading-relaxed";
         renderFormattedPostText(body, quotePost);
         if (body.childNodes.length > 0) card.appendChild(body);
       }
@@ -3551,10 +3572,10 @@
 
         // Per-post author + position header in thread mode
         const metaRow = document.createElement('div');
-        metaRow.className = "flex flex-wrap items-center justify-between gap-2";
+        metaRow.className = "flex items-start justify-between gap-2";
 
         const authorInfo = document.createElement('div');
-        authorInfo.className = "flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0";
+        authorInfo.className = "flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0 flex-1";
 
         const nameEl = document.createElement('span');
         nameEl.className = "text-sm font-bold text-gray-900 dark:text-white leading-tight truncate";
@@ -4090,10 +4111,10 @@
         // Download Quality Button
         const dlBtn = document.createElement('button');
         dlBtn.type = "button";
-        dlBtn.className = "flex-1 bg-xblue hover:bg-xbluehover active:scale-[0.99] text-white font-semibold py-3 px-3 sm:px-3.5 rounded-xl shadow-sm text-xs sm:text-sm flex items-center justify-between gap-2 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-xblue min-w-0";
+        dlBtn.className = "flex-1 bg-xblue hover:bg-xbluehover active:scale-[0.99] text-white font-semibold py-2.5 sm:py-3 px-3 sm:px-3.5 rounded-xl shadow-sm text-xs sm:text-sm flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-xblue min-w-0";
 
         const leftSpan = document.createElement('span');
-        leftSpan.className = "flex items-center space-x-1.5 sm:space-x-2 min-w-0";
+        leftSpan.className = "flex flex-wrap items-center gap-x-1.5 sm:gap-x-2 gap-y-1 min-w-0";
 
         const dlIcon = document.createElement('i');
         dlIcon.className = isCompleted ? "fa-solid fa-circle-check shrink-0 text-green-200" : "fa-solid fa-download shrink-0";

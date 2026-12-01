@@ -1,9 +1,11 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const HTML_PATH = path.join(ROOT, 'index.html');
+const SW_PATH = path.join(ROOT, 'sw.js');
 const ASSETS_DIR = path.join(ROOT, 'assets');
 const FONTS_DIR = path.join(ASSETS_DIR, 'fonts');
 const FA_SVGS_DIR = path.join(ROOT, 'node_modules', '@fortawesome', 'fontawesome-free', 'svgs');
@@ -80,19 +82,45 @@ if (missing.length > 0) {
 }
 
 const iconsCssPath = path.join(ASSETS_DIR, 'icons.css');
+const stylesCssPath = path.join(ASSETS_DIR, 'styles.css');
 fs.writeFileSync(iconsCssPath, cssRules.join('\n') + '\n', 'utf8');
 
 // 3. Compile minified Tailwind CSS into assets/styles.css
 const tailwindCli = require.resolve('tailwindcss/lib/cli.js');
 execFileSync(
   process.execPath,
-  [tailwindCli, '-c', path.join(ROOT, 'tailwind.config.js'), '-i', path.join(ROOT, 'src', 'input.css'), '-o', path.join(ASSETS_DIR, 'styles.css'), '--minify'],
+  [tailwindCli, '-c', path.join(ROOT, 'tailwind.config.js'), '-i', path.join(ROOT, 'src', 'input.css'), '-o', stylesCssPath, '--minify'],
   { cwd: ROOT, stdio: 'inherit' }
 );
 
-const stylesSize = fs.statSync(path.join(ASSETS_DIR, 'styles.css')).size;
+// 4. Stamp content hashes onto CSS links in index.html and sw.js so stale PWA caches never mismatch new HTML
+function shortHash(filePath) {
+  return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex').slice(0, 8);
+}
+
+const stylesHash = shortHash(stylesCssPath);
+const iconsHash = shortHash(iconsCssPath);
+
+const updatedHtml = html
+  .replace(/\.\/assets\/styles\.css(?:\?v=[a-f0-9]+)?/g, `./assets/styles.css?v=${stylesHash}`)
+  .replace(/\.\/assets\/icons\.css(?:\?v=[a-f0-9]+)?/g, `./assets/icons.css?v=${iconsHash}`);
+if (updatedHtml !== html) {
+  fs.writeFileSync(HTML_PATH, updatedHtml, 'utf8');
+}
+
+if (fs.existsSync(SW_PATH)) {
+  const swText = fs.readFileSync(SW_PATH, 'utf8');
+  const updatedSw = swText
+    .replace(/\.\/assets\/styles\.css(?:\?v=[a-f0-9]+)?/g, `./assets/styles.css?v=${stylesHash}`)
+    .replace(/\.\/assets\/icons\.css(?:\?v=[a-f0-9]+)?/g, `./assets/icons.css?v=${iconsHash}`);
+  if (updatedSw !== swText) {
+    fs.writeFileSync(SW_PATH, updatedSw, 'utf8');
+  }
+}
+
+const stylesSize = fs.statSync(stylesCssPath).size;
 const iconsSize = fs.statSync(iconsCssPath).size;
 const fontSize = fs.statSync(interDest).size;
 console.log(
-  `Built offline assets: styles.css (${(stylesSize / 1024).toFixed(1)} KB), icons.css (${(iconsSize / 1024).toFixed(1)} KB, ${iconPairs.size} icons), inter.woff2 (${(fontSize / 1024).toFixed(1)} KB)`
+  `Built offline assets: styles.css?v=${stylesHash} (${(stylesSize / 1024).toFixed(1)} KB), icons.css?v=${iconsHash} (${(iconsSize / 1024).toFixed(1)} KB, ${iconPairs.size} icons), inter.woff2 (${(fontSize / 1024).toFixed(1)} KB)`
 );
