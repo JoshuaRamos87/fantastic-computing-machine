@@ -1,7 +1,7 @@
 {
-  "name": "X Video Downloader Pro",
-  "short_name": "X Downloader",
-  "description": "Direct MP4, GIF & Photo Extractor for Twitter / X posts",
+  "name": "X Post & Media Viewer",
+  "short_name": "X Viewer",
+  "description": "Read public Twitter / X posts and unrolled threads, and save MP4 videos, GIFs, and full-res photos",
   "id": "./",
   "start_url": "./?source=pwa",
   "scope": "./",

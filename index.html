@@ -7,9 +7,9 @@
   <meta name="theme-color" id="themeColorMeta" content="#f7f9fa">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="X Downloader">
+  <meta name="apple-mobile-web-app-title" content="X Viewer">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Twitter / X Video Downloader Pro</title>
+  <title>X Post &amp; Media Viewer</title>
 
   <!-- PWA Web App Manifest & Icons -->
   <link rel="manifest" href="./manifest.webmanifest">
@@ -46,14 +46,14 @@
         type="button"
         onclick="resetToInput()"
         class="flex items-center space-x-2.5 text-left select-none group rounded-xl p-1 -ml-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-xblue min-w-0"
-        aria-label="X Video Downloader Home"
+        aria-label="X Post and Media Viewer Home"
       >
         <div class="w-9 h-9 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shadow-sm group-hover:scale-105 transition shrink-0">
           <i class="fa-brands fa-x-twitter text-lg" aria-hidden="true"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none text-gray-900 dark:text-white truncate">X Video Downloader</h1>
-          <span class="text-[11px] text-gray-500 dark:text-gray-400 font-medium block truncate">Direct MP4, GIF &amp; Photo Extractor</span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none text-gray-900 dark:text-white truncate">X Post &amp; Media Viewer</h1>
+          <span class="text-[11px] text-gray-500 dark:text-gray-400 font-medium block truncate">Read Posts &amp; Threads &middot; Save Videos, GIFs &amp; Photos</span>
         </div>
       </button>
 
@@ -74,7 +74,7 @@
           type="button"
           onclick="loadSampleLink()"
           class="hidden sm:inline-flex items-center space-x-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-xblue hover:bg-blue-100 dark:hover:bg-blue-900/50 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-xblue"
-          title="Test with a sample video post"
+          title="Test with a sample post"
         >
           <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
           <span>Sample Post</span>
@@ -96,7 +96,7 @@
           type="button"
           onclick="openSettingsModal()"
           class="p-2.5 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition focus:outline-none focus-visible:ring-2 focus-visible:ring-xblue"
-          aria-label="Downloader Settings"
+          aria-label="App Settings"
           title="Settings &amp; Filename Template"
         >
           <i class="fa-solid fa-gear text-sm" aria-hidden="true"></i>
@@ -191,11 +191,11 @@
     <section id="inputSection" class="bg-white dark:bg-xcard rounded-2xl shadow-sm border border-gray-200 dark:border-xborder p-5 sm:p-8 transition-colors">
       <div class="text-center mb-5">
         <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-xblue mb-3 shadow-inner">
-          <i class="fa-solid fa-cloud-arrow-down text-2xl" aria-hidden="true"></i>
+          <i class="fa-solid fa-book-open text-2xl" aria-hidden="true"></i>
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Download Twitter / X Media</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">View X Posts, Threads &amp; Media</h2>
         <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-          Paste any public X link, mobile share text, quoted post, photo post, or Tweet ID
+          Paste any public X link, thread start, quoted post, photo/video post, or Tweet ID
         </p>
       </div>
 
@@ -251,7 +251,7 @@
           id="fetchBtn"
           class="w-full bg-xblue hover:bg-xbluehover active:scale-[0.99] text-white font-bold py-3.5 rounded-xl shadow-sm hover:shadow-md flex items-center justify-center space-x-2 text-sm sm:text-base transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-xblue"
         >
-          <span>Extract Video &amp; Media</span>
+          <span>View Post &amp; Media</span>
           <i class="fa-solid fa-bolt text-xs" aria-hidden="true"></i>
         </button>
       </form>
@@ -259,9 +259,9 @@
       <!-- Feature Highlights & Working Example -->
       <div class="mt-6 pt-5 border-t border-gray-100 dark:border-xborder flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 dark:text-gray-400">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <span class="flex items-center space-x-1"><i class="fa-solid fa-check text-green-500" aria-hidden="true"></i><span>Live Speed &amp; Disk Stream</span></span>
-          <span class="flex items-center space-x-1"><i class="fa-solid fa-check text-green-500" aria-hidden="true"></i><span>Real .GIF &amp; Photos</span></span>
-          <span class="flex items-center space-x-1"><i class="fa-solid fa-check text-green-500" aria-hidden="true"></i><span>Quoted Posts &amp; File Sizes</span></span>
+          <span class="flex items-center space-x-1"><i class="fa-solid fa-check text-green-500" aria-hidden="true"></i><span>Full Post &amp; Thread Reader</span></span>
+          <span class="flex items-center space-x-1"><i class="fa-solid fa-check text-green-500" aria-hidden="true"></i><span>Multi-Res MP4, Trim &amp; .GIF</span></span>
+          <span class="flex items-center space-x-1"><i class="fa-solid fa-check text-green-500" aria-hidden="true"></i><span>Full-Res Photos &amp; Quotes</span></span>
         </div>
         <button
           type="button"
@@ -307,7 +307,7 @@
           <div class="w-full h-12 bg-gray-200 dark:bg-gray-800 rounded-xl animate-pulse"></div>
           <div class="w-full h-12 bg-gray-200 dark:bg-gray-800 rounded-xl animate-pulse"></div>
           <div class="w-full h-12 bg-gray-200 dark:bg-gray-800 rounded-xl animate-pulse"></div>
-          <p id="loadingSubtext" class="text-center text-xs text-gray-400 pt-2">Querying primary media endpoint...</p>
+          <p id="loadingSubtext" class="text-center text-xs text-gray-400 pt-2">Loading post and checking for thread chain...</p>
         </div>
       </div>
     </section>
@@ -315,10 +315,10 @@
     <!-- SECTION 3: Results Display -->
     <section id="resultSection" class="hidden w-full bg-white dark:bg-xcard rounded-2xl shadow-sm border border-gray-200 dark:border-xborder overflow-hidden transition-colors">
 
-      <!-- Tweet Context Header -->
+      <!-- Post / Thread Context Header -->
       <div class="p-4 sm:px-6 border-b border-gray-100 dark:border-xborder space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center space-x-3 min-w-0 flex-1">
+          <div class="flex items-center space-x-3 min-w-[220px] flex-1">
             <img
               id="authorAvatar"
               src=""
@@ -329,11 +329,15 @@
               <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                 <h3 id="tweetAuthorName" class="font-bold text-sm text-gray-900 dark:text-white leading-tight truncate">Author</h3>
                 <span id="tweetAuthorHandle" class="text-xs text-gray-500 dark:text-gray-400 truncate">@handle</span>
-                <span id="quotedBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
+                <span id="threadBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-xblue border border-blue-200 dark:border-blue-800/60 inline-flex items-center space-x-1 whitespace-nowrap shrink-0">
+                  <i class="fa-solid fa-bars-staggered text-[9px]" aria-hidden="true"></i>
+                  <span id="threadBadgeText">Thread</span>
+                </span>
+                <span id="quotedBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 whitespace-nowrap shrink-0">
                   From Quoted Post
                 </span>
               </div>
-              <p id="tweetSnippet" class="text-xs text-gray-600 dark:text-gray-300 truncate max-w-md mt-0.5"></p>
+              <p id="tweetSnippet" class="text-xs text-gray-500 dark:text-gray-400 truncate max-w-md mt-0.5"></p>
             </div>
           </div>
 
@@ -343,10 +347,10 @@
               id="copyCaptionBtn"
               onclick="copyTweetCaption()"
               class="hidden px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-gray-100 dark:bg-xdark hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-xborder transition inline-flex items-center space-x-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-xblue"
-              title="Copy post caption text"
+              title="Copy post or thread text"
             >
               <i class="fa-regular fa-comment-dots text-[11px]" aria-hidden="true"></i>
-              <span class="hidden sm:inline">Copy Text</span>
+              <span id="copyCaptionLabel" class="hidden sm:inline">Copy Text</span>
             </button>
 
             <button
@@ -366,7 +370,7 @@
               id="refreshTweetBtn"
               onclick="refreshCurrentTweet()"
               class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-gray-100 dark:bg-xdark hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-xborder transition inline-flex items-center space-x-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-xblue"
-              title="Re-fetch fresh CDN links for this post"
+              title="Re-fetch fresh post, thread &amp; CDN links"
             >
               <i id="refreshTweetIcon" class="fa-solid fa-arrows-rotate text-[11px]" aria-hidden="true"></i>
               <span class="hidden sm:inline">Refresh</span>
@@ -385,9 +389,15 @@
             </a>
 
             <span id="foundCountBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-50 dark:bg-green-950/60 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800/50">
-              1 Video Ready
+              Post Ready
             </span>
           </div>
+        </div>
+
+        <!-- Thread Fallback Notice (when loaded via single-post backup API) -->
+        <div id="threadFallbackBanner" class="hidden flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 text-[11px] text-amber-800 dark:text-amber-300">
+          <i class="fa-solid fa-circle-info shrink-0" aria-hidden="true"></i>
+          <span id="threadFallbackText">Loaded via backup endpoint — thread unrolling is currently unavailable.</span>
         </div>
 
         <!-- Active Background Downloads Banner -->
@@ -406,26 +416,34 @@
         </div>
       </div>
 
-      <!-- Multi-Video Switcher Tabs + Download All -->
-      <div id="multiVideoBar" class="hidden bg-gray-50 dark:bg-xdark px-4 py-2 border-b border-gray-200 dark:border-xborder flex items-center justify-between gap-2">
-        <div id="multiVideoTabs" role="tablist" aria-label="Media items in this post" class="flex items-center space-x-2 overflow-x-auto py-0.5">
-          <!-- Populated dynamically via safe DOM nodes -->
-        </div>
-        <button
-          type="button"
-          id="downloadAllVideosBtn"
-          onclick="downloadAllVideos()"
-          class="px-3 py-1.5 rounded-lg bg-xblue hover:bg-xbluehover text-white text-xs font-semibold transition inline-flex items-center space-x-1.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-xblue"
-          title="Download highest quality of all videos in this post"
-        >
-          <i class="fa-solid fa-download text-[11px]" aria-hidden="true"></i>
-          <span>Download All</span>
-        </button>
+      <!-- Post & Thread Timeline Body (Populated dynamically via XSS-safe DOM nodes) -->
+      <div id="threadTimeline" class="divide-y divide-gray-100 dark:divide-xborder">
+        <!-- Populated dynamically -->
       </div>
 
-      <!-- Main Results Body (Adapts for Portrait vs. Landscape Videos, HLS, or Photo Gallery) -->
-      <div class="p-5 sm:p-6">
-        <div id="resultsLayoutGrid" class="flex flex-col md:flex-row gap-6 items-center md:items-start">
+      <!-- Relocatable Interactive Video Workspace (Mounted inline inside the active video post or parked here when unused) -->
+      <div id="videoWorkspaceParking" class="hidden">
+        <div id="videoWorkspace" class="rounded-xl border border-gray-200 dark:border-xborder bg-white dark:bg-xcard overflow-hidden">
+          <!-- Multi-Video Switcher Tabs + Download All -->
+          <div id="multiVideoBar" class="hidden bg-gray-50 dark:bg-xdark px-4 py-2 border-b border-gray-200 dark:border-xborder flex items-center justify-between gap-2">
+            <div id="multiVideoTabs" role="tablist" aria-label="Media items in this post" class="flex items-center space-x-2 overflow-x-auto py-0.5">
+              <!-- Populated dynamically via safe DOM nodes -->
+            </div>
+            <button
+              type="button"
+              id="downloadAllVideosBtn"
+              onclick="downloadAllVideos()"
+              class="px-3 py-1.5 rounded-lg bg-xblue hover:bg-xbluehover text-white text-xs font-semibold transition inline-flex items-center space-x-1.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-xblue"
+              title="Download highest quality of all videos in this post"
+            >
+              <i class="fa-solid fa-download text-[11px]" aria-hidden="true"></i>
+              <span>Download All</span>
+            </button>
+          </div>
+
+          <!-- Video Player & MP4 Formats Body -->
+          <div class="p-4 sm:p-5">
+            <div id="resultsLayoutGrid" class="flex flex-col md:flex-row gap-6 items-center md:items-start">
 
           <!-- Inline Interactive Video Player Column -->
           <div id="playerColumn" class="w-full md:w-5/12 flex flex-col items-center">
@@ -731,30 +749,8 @@
               </div>
             </div>
           </div>
-
         </div>
-
-        <!-- Photo Gallery Fallback Container (for Photo-Only Posts) -->
-        <div id="photoGalleryContainer" class="hidden space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center space-x-2">
-              <i class="fa-regular fa-images text-xblue" aria-hidden="true"></i>
-              <h4 id="photoCountHeader" class="text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300">Photos Found</h4>
-            </div>
-            <button
-              type="button"
-              id="saveAllPhotosBtn"
-              onclick="downloadAllPhotos()"
-              class="px-3 py-1.5 rounded-xl bg-xblue hover:bg-xbluehover text-white text-xs font-semibold transition inline-flex items-center space-x-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-xblue"
-            >
-              <i class="fa-solid fa-download text-[11px]" aria-hidden="true"></i>
-              <span>Save All Photos</span>
-            </button>
-          </div>
-          <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Populated safely via DOM nodes -->
-          </div>
-        </div>
+      </div>
       </div>
 
       <!-- Action Footer -->
@@ -765,7 +761,7 @@
           class="w-full py-2.5 bg-gray-900 hover:bg-black dark:bg-white dark:hover:bg-gray-200 text-white dark:text-gray-900 font-semibold rounded-xl text-xs sm:text-sm tracking-wide transition flex items-center justify-center space-x-2 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-xblue"
         >
           <i class="fa-solid fa-rotate-left text-xs" aria-hidden="true"></i>
-          <span>Extract Another Post</span>
+          <span>View Another Post</span>
           <span class="hidden sm:inline text-[10px] opacity-60 font-mono ml-1">(Esc)</span>
         </button>
       </div>
@@ -776,9 +772,9 @@
       <div id="errorIconWrap" class="w-12 h-12 rounded-full bg-red-50 dark:bg-red-950/60 text-red-500 flex items-center justify-center mx-auto mb-3">
         <i id="errorIcon" class="fa-solid fa-triangle-exclamation text-xl" aria-hidden="true"></i>
       </div>
-      <h3 class="text-base font-bold text-gray-900 dark:text-white" id="errorTitle">No Media Found</h3>
+      <h3 class="text-base font-bold text-gray-900 dark:text-white" id="errorTitle">Could Not Load Post</h3>
       <p class="text-xs text-gray-600 dark:text-gray-400 mt-1.5 max-w-md mx-auto leading-relaxed" id="errorMessage">
-        We could not find any playable MP4 video in the provided post. Please make sure the post is public and contains a video, GIF, or photo.
+        We could not load this post right now. Please make sure the post is public and try again.
       </p>
       <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
         <button
@@ -807,12 +803,12 @@
       </div>
     </section>
 
-    <!-- SECTION 5: Recent Extractions History (Local Storage) -->
+    <!-- SECTION 5: Recent Posts History (Local Storage) -->
     <section id="historySection" class="hidden bg-white dark:bg-xcard rounded-2xl shadow-sm border border-gray-200 dark:border-xborder p-5 transition-colors space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center space-x-2">
           <i class="fa-solid fa-clock-rotate-left text-xblue text-xs" aria-hidden="true"></i>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300">Recent Extractions</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300">Recent Posts</h3>
           <span id="historyCountBadge" class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">0</span>
         </div>
         <button
@@ -830,8 +826,8 @@
           type="search"
           id="historySearchInput"
           oninput="renderHistory()"
-          placeholder="Filter history by @handle or caption..."
-          aria-label="Filter recent extractions"
+          placeholder="Filter history by @handle, text, or thread..."
+          aria-label="Filter recent posts"
           class="w-full pl-8 pr-3 py-2 bg-gray-50 dark:bg-xdark border border-gray-200 dark:border-xborder rounded-xl text-base sm:text-xs text-gray-800 dark:text-gray-200 outline-none focus:ring-2 focus:ring-xblue transition"
         />
       </div>
@@ -846,8 +842,8 @@
   <!-- Footer -->
   <footer class="bg-white dark:bg-xcard border-t border-gray-200 dark:border-xborder py-4 px-4 text-center text-xs text-gray-500 dark:text-gray-400 mt-auto transition-colors">
     <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p class="font-medium">X Video Downloader Pro &bull; Offline-Ready Media Extractor PWA</p>
-      <p class="text-[11px] text-gray-400">Videos &amp; photos load directly from Twitter / X CDN servers</p>
+      <p class="font-medium">X Post &amp; Media Viewer &bull; Offline-Ready Post, Thread &amp; Media PWA</p>
+      <p class="text-[11px] text-gray-400">Posts, threads, videos &amp; photos load directly in your browser</p>
     </div>
   </footer>
 
@@ -864,7 +860,7 @@
       <div class="flex items-center justify-between border-b border-gray-100 dark:border-xborder pb-3">
         <div class="flex items-center space-x-2">
           <i class="fa-solid fa-gear text-xblue" aria-hidden="true"></i>
-          <h3 id="settingsModalTitle" class="text-base font-bold text-gray-900 dark:text-white">Downloader Settings</h3>
+          <h3 id="settingsModalTitle" class="text-base font-bold text-gray-900 dark:text-white">App Settings</h3>
         </div>
         <button
           type="button"
@@ -917,7 +913,7 @@
               class="mt-0.5 w-4 h-4 rounded text-xblue focus:ring-xblue border-gray-300 dark:border-xborder"
             />
             <span class="text-xs text-gray-700 dark:text-gray-300">
-              <strong class="block font-semibold">Auto-extract immediately on paste</strong>
+              <strong class="block font-semibold">Auto-open immediately on paste</strong>
               <span class="text-[11px] text-gray-500 dark:text-gray-400">Automatically fetch when pasting a single valid link</span>
             </span>
           </label>
@@ -976,7 +972,7 @@
 
       <div class="space-y-4 text-xs">
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-          Launch this downloader directly with any X post pre-loaded using the <code class="font-mono text-xblue">?url=</code> query parameter.
+          Launch this viewer directly with any X post or thread pre-loaded using the <code class="font-mono text-xblue">?url=</code> query parameter.
         </p>
 
         <!-- Mobile URL Template -->
@@ -1026,15 +1022,25 @@
     const SAMPLE_LINK = "https://x.com/MinendTL/status/2073996017884627428?s=20";
 
     // Fixed fallback data: thumb is omitted so the video element renders its first frame cleanly
-    const SAMPLE_FALLBACK = {
+    const SAMPLE_FALLBACK_POST = {
       id: SAMPLE_TWEET_ID,
+      isTombstone: false,
+      tombstoneText: "",
       authorName: "Minend",
       authorHandle: "MinendTL",
       avatar: DEFAULT_AVATAR_URL,
       text: "Sample high-definition vertical video post for testing multi-resolution MP4 extraction.",
+      rawText: null,
+      createdAt: "",
+      createdTimestamp: 0,
+      replyingTo: null,
+      metrics: null,
+      poll: null,
+      article: null,
+      communityNote: null,
+      quote: null,
       isQuoted: false,
       mediaKind: "video",
-      isSampleFallback: true,
       photos: [],
       videos: [
         {
@@ -1053,6 +1059,16 @@
           ]
         }
       ]
+    };
+
+    const SAMPLE_FALLBACK = {
+      ...SAMPLE_FALLBACK_POST,
+      focalTweetId: SAMPLE_TWEET_ID,
+      posts: [SAMPLE_FALLBACK_POST],
+      isThread: false,
+      threadSource: "sample",
+      threadUnavailable: false,
+      isSampleFallback: true
     };
 
     const STORAGE_KEY_HISTORY = "x_downloader_history_v3";
@@ -1082,9 +1098,14 @@
 
     let appSettings = { ...DEFAULT_SETTINGS };
     let currentTweetData = null;
+    let activeMediaOwner = null;
     let activeVideoIndex = 0;
     let lastExtractedInput = "";
     let lastEscapeWarnAt = 0;
+
+    function getActiveMediaOwner() {
+      return activeMediaOwner || currentTweetData;
+    }
 
     // Race-condition & cancellation state
     let activeRequestId = 0;
@@ -1826,54 +1847,97 @@
       showToast("Extraction cancelled");
     }
 
+    function openTweetIdInApp(tweetId, handle = 'i') {
+      if (!tweetId) return;
+      const safeId = String(tweetId).replace(/\D/g, '');
+      if (!safeId) return;
+      const safeHandle = sanitizeFilenamePart(handle, 'i');
+      const link = `https://x.com/${safeHandle}/status/${safeId}`;
+      const inputEl = document.getElementById('urlInput');
+      inputEl.value = link;
+      handleUrlInputChange(link);
+      handleFormSubmit(new Event('submit'));
+    }
+
     async function fetchTweetData(tweetDetails, signal, onStatus, options = {}) {
       let fxState = 'network';
       let vxState = 'network';
-      let normalizedData = null;
+      let fxThreadFailedTransiently = false;
 
-      if (onStatus) onStatus("Fetching...", "Querying primary media endpoint (FxTwitter)...");
+      if (onStatus) onStatus("Fetching...", "Loading post & thread chain (FxTwitter v2)...");
 
-      // 1. Primary API: FxTwitter
+      // 1. Primary API: FxTwitter API v2 unrolled thread (also accepts legacy v1 responses)
       try {
-        const res = await fetchWithTimeout(`https://api.fxtwitter.com/i/status/${tweetDetails.id}`, API_TIMEOUT_MS, signal);
+        const res = await fetchWithTimeout(`https://api.fxtwitter.com/2/thread/${tweetDetails.id}`, API_TIMEOUT_MS, signal);
         if (res.status === 429) {
           fxState = 'rate_limit';
         } else if (res.status === 401 || res.status === 403) {
           fxState = 'private_or_age';
         } else if (res.status === 404) {
           fxState = 'not_found';
+        } else if (res.status >= 500) {
+          fxState = 'network';
+          fxThreadFailedTransiently = true;
         } else if (res.ok) {
           const raw = await res.json();
           if (raw && raw.code === 404) {
             fxState = 'not_found';
           } else if (raw && (raw.code === 401 || raw.code === 403)) {
             fxState = 'private_or_age';
-          } else if (raw && raw.code === 200 && raw.tweet) {
-            if (raw.tweet.media?.videos?.length > 0) {
-              normalizedData = normalizeFxTwitter(raw.tweet, tweetDetails.id, false);
-            } else if (raw.tweet.quote?.media?.videos?.length > 0) {
-              normalizedData = normalizeFxTwitter(raw.tweet.quote, tweetDetails.id, true);
-            } else if (raw.tweet.media?.photos?.length > 0) {
-              normalizedData = normalizeFxTwitter(raw.tweet, tweetDetails.id, false);
-            } else if (raw.tweet.quote?.media?.photos?.length > 0) {
-              normalizedData = normalizeFxTwitter(raw.tweet.quote, tweetDetails.id, true);
+          } else if (raw && raw.code === 200) {
+            const normalized = normalizeFxThreadResponse(raw, tweetDetails.id);
+            if (normalized) {
+              return { ok: true, data: normalized };
             }
-            if (normalizedData && (normalizedData.videos.length > 0 || normalizedData.photos.length > 0)) {
-              return { ok: true, data: normalizedData };
-            }
-            fxState = 'no_media';
+            fxState = 'not_found';
+          } else {
+            fxState = 'network';
+            fxThreadFailedTransiently = true;
           }
         }
       } catch (err) {
         if (signal && signal.aborted) return { ok: false, reason: 'aborted' };
         fxState = 'network';
-        console.warn("Primary API failed or timed out:", err);
+        fxThreadFailedTransiently = true;
+        console.warn("Primary thread API failed or timed out:", err);
       }
 
       if (signal && signal.aborted) return { ok: false, reason: 'aborted' };
 
-      // 2. Secondary API: VxTwitter failover
-      if (onStatus) onStatus("Backup API...", "Trying backup media endpoint (VxTwitter)...");
+      // 2. Secondary API: FxTwitter v2 single-status fallback (only if /2/thread failed transiently)
+      if (fxThreadFailedTransiently) {
+        if (onStatus) onStatus("Single Post...", "Thread endpoint busy — trying single-post endpoint...");
+        try {
+          const statusRes = await fetchWithTimeout(`https://api.fxtwitter.com/2/status/${tweetDetails.id}`, API_TIMEOUT_MS, signal);
+          if (statusRes.status === 429) {
+            fxState = 'rate_limit';
+          } else if (statusRes.status === 401 || statusRes.status === 403) {
+            fxState = 'private_or_age';
+          } else if (statusRes.status === 404) {
+            fxState = 'not_found';
+          } else if (statusRes.ok) {
+            const statusRaw = await statusRes.json();
+            if (statusRaw && statusRaw.code === 404) {
+              fxState = 'not_found';
+            } else if (statusRaw && (statusRaw.code === 401 || statusRaw.code === 403)) {
+              fxState = 'private_or_age';
+            } else if (statusRaw && statusRaw.code === 200) {
+              const normalized = normalizeFxThreadResponse(statusRaw, tweetDetails.id, { threadUnavailable: true });
+              if (normalized) {
+                return { ok: true, data: normalized };
+              }
+            }
+          }
+        } catch (err) {
+          if (signal && signal.aborted) return { ok: false, reason: 'aborted' };
+          console.warn("Secondary FxTwitter status API failed or timed out:", err);
+        }
+      }
+
+      if (signal && signal.aborted) return { ok: false, reason: 'aborted' };
+
+      // 3. Tertiary API: VxTwitter failover
+      if (onStatus) onStatus("Backup API...", "Trying backup post endpoint (VxTwitter)...");
 
       try {
         const vxRes = await fetchWithTimeout(`https://api.vxtwitter.com/Twitter/status/${tweetDetails.id}`, API_TIMEOUT_MS, signal);
@@ -1885,37 +1949,26 @@
           vxState = 'not_found';
         } else if (vxRes.ok) {
           const vxRaw = await vxRes.json();
-          if (vxRaw) {
-            const hasVid = Array.isArray(vxRaw.media_extended) && vxRaw.media_extended.some(m => m.type === 'video' || m.type === 'gif');
-            const hasQrtVid = Array.isArray(vxRaw.qrt?.media_extended) && vxRaw.qrt.media_extended.some(m => m.type === 'video' || m.type === 'gif');
-            const hasImg = Array.isArray(vxRaw.media_extended) && vxRaw.media_extended.some(m => m.type === 'image');
-            const hasQrtImg = Array.isArray(vxRaw.qrt?.media_extended) && vxRaw.qrt.media_extended.some(m => m.type === 'image');
-
-            if (hasVid) {
-              normalizedData = normalizeVxTwitter(vxRaw, tweetDetails.id, false);
-            } else if (hasQrtVid) {
-              normalizedData = normalizeVxTwitter(vxRaw.qrt, tweetDetails.id, true);
-            } else if (hasImg) {
-              normalizedData = normalizeVxTwitter(vxRaw, tweetDetails.id, false);
-            } else if (hasQrtImg) {
-              normalizedData = normalizeVxTwitter(vxRaw.qrt, tweetDetails.id, true);
-            }
-
-            if (normalizedData && (normalizedData.videos.length > 0 || normalizedData.photos.length > 0)) {
-              return { ok: true, data: normalizedData };
-            }
-            vxState = 'no_media';
+          if (vxRaw && (vxRaw.tweetID || vxRaw.user_screen_name || typeof vxRaw.text === 'string' || Array.isArray(vxRaw.media_extended))) {
+            const post = normalizeVxTwitter(vxRaw, tweetDetails.id, false);
+            return {
+              ok: true,
+              data: wrapSinglePostAsThread(post, {
+                threadSource: 'vxtwitter',
+                threadUnavailable: true
+              })
+            };
           }
         }
       } catch (vxErr) {
         if (signal && signal.aborted) return { ok: false, reason: 'aborted' };
         vxState = 'network';
-        console.warn("Secondary API failed or timed out:", vxErr);
+        console.warn("Backup API failed or timed out:", vxErr);
       }
 
       if (signal && signal.aborted) return { ok: false, reason: 'aborted' };
 
-      // 3. Built-in sample fallback strictly for exact sample Tweet ID
+      // 4. Built-in sample fallback strictly for exact sample Tweet ID
       if (options.allowSampleFallback && tweetDetails.id === SAMPLE_TWEET_ID) {
         const clone = JSON.parse(JSON.stringify(SAMPLE_FALLBACK));
         clone.isSampleFallback = true;
@@ -1931,8 +1984,6 @@
         reason = 'rate_limit';
       } else if (states.includes('private_or_age')) {
         reason = 'private_or_age';
-      } else if (states.includes('no_media')) {
-        reason = 'no_media';
       } else if (states.includes('not_found')) {
         reason = 'not_found';
       }
@@ -1992,17 +2043,18 @@
 
         if (result.ok && result.data) {
           currentTweetData = result.data;
+          activeMediaOwner = null;
           activeVideoIndex = 0;
           if (!result.data.isSampleFallback) {
             saveToHistory(result.data);
           }
           renderTweetResults();
         } else {
-          showErrorNotice(result.reason || 'no_media');
+          showErrorNotice(result.reason || 'not_found');
         }
       } catch (err) {
         if (signal.aborted || requestId !== activeRequestId) return;
-        console.error("Extraction error:", err);
+        console.error("Post load error:", err);
         showErrorNotice('network');
       } finally {
         if (requestId === activeRequestId) {
@@ -2035,7 +2087,7 @@
 
       try {
         const result = await fetchTweetData(
-          { username: currentTweetData.authorHandle || 'i', id: currentTweetData.id },
+          { username: currentTweetData.authorHandle || 'i', id: currentTweetData.focalTweetId || currentTweetData.id },
           signal,
           null,
           { allowSampleFallback: false }
@@ -2044,12 +2096,11 @@
 
         if (result.ok && result.data) {
           currentTweetData = result.data;
-          if (activeVideoIndex >= (currentTweetData.videos?.length || 0)) {
-            activeVideoIndex = 0;
-          }
+          activeMediaOwner = null;
+          activeVideoIndex = 0;
           saveToHistory(currentTweetData);
           renderTweetResults();
-          showToast("Post metadata & CDN links refreshed");
+          showToast("Post, thread & CDN links refreshed");
         } else {
           showToast("Could not refresh post right now", true);
         }
@@ -2063,9 +2114,47 @@
     }
 
     /* =========================================================================
-     * API RESPONSE NORMALIZERS
+     * API RESPONSE NORMALIZERS (FXTWITTER V2 THREADS/POSTS, V1 & VXTWITTER)
      * ========================================================================= */
-    function normalizeFxTwitter(tweet, fallbackId, isQuoted) {
+    function computeMediaKind(videos, photos) {
+      const hasV = Array.isArray(videos) && videos.length > 0;
+      const hasP = Array.isArray(photos) && photos.length > 0;
+      if (hasV && hasP) return 'mixed';
+      if (hasV) return 'video';
+      if (hasP) return 'photos';
+      return 'text';
+    }
+
+    function normalizeFxTwitter(tweet, fallbackId, isQuoted = false, depth = 0) {
+      if (!tweet || typeof tweet !== 'object') return null;
+
+      if (tweet.type === 'tombstone') {
+        return {
+          id: String(tweet.id || fallbackId || ''),
+          isTombstone: true,
+          tombstoneText: typeof tweet.text === 'string' && tweet.text.trim()
+            ? tweet.text.trim()
+            : 'This post is unavailable.',
+          authorName: '',
+          authorHandle: '',
+          avatar: DEFAULT_AVATAR_URL,
+          text: '',
+          rawText: null,
+          createdAt: '',
+          createdTimestamp: 0,
+          replyingTo: null,
+          metrics: null,
+          poll: null,
+          article: null,
+          communityNote: null,
+          quote: null,
+          isQuoted: Boolean(isQuoted),
+          mediaKind: 'text',
+          videos: [],
+          photos: []
+        };
+      }
+
       const rawVideos = Array.isArray(tweet.media?.videos) ? tweet.media.videos : [];
       const videos = [];
 
@@ -2075,34 +2164,45 @@
         let resolutions = [];
         let hlsCandidates = [];
 
-        if (Array.isArray(vObj.variants) && vObj.variants.length > 0) {
-          const mp4s = vObj.variants.filter(v =>
-            isSafeHttpsUrl(v.url) &&
-            !isHlsUrl(v.url) &&
-            ((v.content_type && v.content_type.includes('mp4')) || v.url.includes('.mp4'))
-          );
+        // Support both FxTwitter API v2 (`formats`) and legacy v1 (`variants`)
+        const rawSources = Array.isArray(vObj.formats) && vObj.formats.length > 0
+          ? vObj.formats
+          : (Array.isArray(vObj.variants) ? vObj.variants : []);
 
-          hlsCandidates = vObj.variants.filter(v =>
-            isSafeHttpsUrl(v.url) &&
-            ((v.content_type && /mpegurl/i.test(v.content_type)) || isHlsUrl(v.url))
-          );
+        if (rawSources.length > 0) {
+          const mp4s = rawSources.filter(v => {
+            if (!isSafeHttpsUrl(v.url)) return false;
+            const container = typeof v.container === 'string' ? v.container.toLowerCase() : '';
+            const ctype = typeof v.content_type === 'string' ? v.content_type.toLowerCase() : '';
+            if (container === 'm3u8' || /mpegurl/i.test(ctype) || isHlsUrl(v.url)) return false;
+            return container === 'mp4' || ctype.includes('mp4') || v.url.includes('.mp4');
+          });
+
+          hlsCandidates = rawSources.filter(v => {
+            if (!isSafeHttpsUrl(v.url)) return false;
+            const container = typeof v.container === 'string' ? v.container.toLowerCase() : '';
+            const ctype = typeof v.content_type === 'string' ? v.content_type.toLowerCase() : '';
+            return container === 'm3u8' || /mpegurl/i.test(ctype) || isHlsUrl(v.url);
+          });
 
           resolutions = mp4s.map(v => {
-            let w = baseW;
-            let h = baseH;
-            let hasExplicitDims = false;
-            const dimMatch = v.url.match(/\/(\d+)x(\d+)\//);
-            if (dimMatch) {
-              w = parseInt(dimMatch[1], 10);
-              h = parseInt(dimMatch[2], 10);
-              hasExplicitDims = true;
+            let w = Number(v.width) > 0 ? Number(v.width) : baseW;
+            let h = Number(v.height) > 0 ? Number(v.height) : baseH;
+            let hasExplicitDims = Number(v.width) > 0 && Number(v.height) > 0;
+            if (!hasExplicitDims) {
+              const dimMatch = v.url.match(/\/(\d+)x(\d+)\//);
+              if (dimMatch) {
+                w = parseInt(dimMatch[1], 10);
+                h = parseInt(dimMatch[2], 10);
+                hasExplicitDims = true;
+              }
             }
             return {
               width: w,
               height: h,
               url: v.url,
               bitrate: Number(v.bitrate) || 0,
-              exactBytes: 0,
+              exactBytes: Number(v.size) > 0 ? Number(v.size) : 0,
               hasExplicitDims
             };
           });
@@ -2114,7 +2214,7 @@
             height: baseH,
             url: vObj.url,
             bitrate: 0,
-            exactBytes: 0,
+            exactBytes: Number(vObj.filesize) > 0 ? Number(vObj.filesize) : 0,
             hasExplicitDims: false
           });
         }
@@ -2169,33 +2269,211 @@
         });
       });
 
-      let photos = [];
-      if (videos.length === 0 && Array.isArray(tweet.media?.photos)) {
-        photos = tweet.media.photos
-          .filter(p => isSafeHttpsUrl(p.url))
-          .map(p => ({
-            previewUrl: p.url,
-            fullUrl: upgradeTwitterImageUrl(p.url, 'orig') || p.url,
-            width: Number(p.width) || 0,
-            height: Number(p.height) || 0,
-            altText: typeof p.altText === 'string' ? p.altText : (typeof p.alt_text === 'string' ? p.alt_text : '')
-          }));
+      const photos = Array.isArray(tweet.media?.photos)
+        ? tweet.media.photos
+            .filter(p => isSafeHttpsUrl(p.url))
+            .map(p => ({
+              previewUrl: p.url,
+              fullUrl: upgradeTwitterImageUrl(p.url, 'orig') || p.url,
+              width: Number(p.width) || 0,
+              height: Number(p.height) || 0,
+              altText: typeof p.altText === 'string' ? p.altText : (typeof p.alt_text === 'string' ? p.alt_text : '')
+            }))
+        : [];
+
+      const rawText = tweet.raw_text && typeof tweet.raw_text.text === 'string'
+        ? {
+            text: tweet.raw_text.text,
+            displayTextRange: Array.isArray(tweet.raw_text.display_text_range) ? tweet.raw_text.display_text_range : null,
+            facets: Array.isArray(tweet.raw_text.facets) ? tweet.raw_text.facets : []
+          }
+        : null;
+
+      const createdAt = typeof tweet.created_at === 'string' ? tweet.created_at : '';
+      let createdTimestamp = Number(tweet.created_timestamp) || 0;
+      if (!createdTimestamp && createdAt) {
+        const parsedMs = Date.parse(createdAt);
+        if (Number.isFinite(parsedMs)) createdTimestamp = Math.floor(parsedMs / 1000);
       }
+
+      const hasMetrics =
+        tweet.likes !== undefined ||
+        tweet.reposts !== undefined ||
+        tweet.retweets !== undefined ||
+        tweet.replies !== undefined ||
+        tweet.views !== undefined ||
+        tweet.bookmarks !== undefined;
+      const metrics = hasMetrics
+        ? {
+            replies: Number(tweet.replies) || 0,
+            reposts: Number(tweet.reposts ?? tweet.retweets) || 0,
+            likes: Number(tweet.likes) || 0,
+            views: Number(tweet.views) || 0,
+            bookmarks: Number(tweet.bookmarks) || 0,
+            quotes: Number(tweet.quotes) || 0
+          }
+        : null;
+
+      let replyingTo = null;
+      if (tweet.replying_to && typeof tweet.replying_to === 'object') {
+        const sc = String(tweet.replying_to.screen_name || '').trim();
+        const st = String(tweet.replying_to.status || '').replace(/\D/g, '');
+        if (sc || st) {
+          replyingTo = {
+            screenName: sc,
+            statusId: st,
+            displayName: String(tweet.replying_to.display_name || '')
+          };
+        }
+      } else if (typeof tweet.replying_to === 'string' && tweet.replying_to.trim()) {
+        replyingTo = {
+          screenName: tweet.replying_to.trim(),
+          statusId: String(tweet.replying_to_status || '').replace(/\D/g, ''),
+          displayName: ''
+        };
+      }
+
+      let poll = null;
+      if (tweet.poll && Array.isArray(tweet.poll.choices) && tweet.poll.choices.length > 0) {
+        poll = {
+          choices: tweet.poll.choices.map(c => ({
+            label: String(c.label || ''),
+            count: Number(c.count) || 0,
+            percentage: Number(c.percentage) || 0
+          })),
+          totalVotes: Number(tweet.poll.total_votes) || 0,
+          endsAt: String(tweet.poll.ends_at || ''),
+          timeLeft: String(tweet.poll.time_left_en || '')
+        };
+      }
+
+      let article = null;
+      if (tweet.article && typeof tweet.article === 'object') {
+        const title = typeof tweet.article.title === 'string' ? tweet.article.title.trim() : '';
+        const previewText = typeof tweet.article.preview_text === 'string' ? tweet.article.preview_text.trim() : '';
+        const coverRaw = tweet.article.cover_media?.media_info?.original_img_url ||
+          tweet.article.cover_media?.url ||
+          '';
+        const coverUrl = isSafeHttpsUrl(coverRaw) ? coverRaw : '';
+        const rawBlocks = Array.isArray(tweet.article.content?.blocks) ? tweet.article.content.blocks : [];
+        const blocks = rawBlocks
+          .filter(b => b && typeof b.text === 'string' && b.text.trim().length > 0)
+          .map(b => ({
+            type: typeof b.type === 'string' ? b.type : 'unstyled',
+            text: b.text
+          }));
+        if (title || previewText || blocks.length > 0) {
+          article = { title, previewText, coverUrl, blocks };
+        }
+      }
+
+      let communityNote = null;
+      if (tweet.community_note && typeof tweet.community_note.text === 'string' && tweet.community_note.text.trim()) {
+        communityNote = {
+          text: tweet.community_note.text.trim(),
+          facets: Array.isArray(tweet.community_note.facets) ? tweet.community_note.facets : []
+        };
+      }
+
+      const quote = (depth < 1 && tweet.quote && typeof tweet.quote === 'object')
+        ? normalizeFxTwitter(tweet.quote, tweet.quote.id || fallbackId, true, depth + 1)
+        : null;
 
       return {
         id: String(tweet.id || fallbackId),
+        isTombstone: false,
+        tombstoneText: '',
         authorName: tweet.author?.name || tweet.author?.screen_name || "X User",
         authorHandle: tweet.author?.screen_name || "user",
         avatar: isSafeHttpsUrl(tweet.author?.avatar_url) ? tweet.author.avatar_url : DEFAULT_AVATAR_URL,
-        text: tweet.text || "",
+        text: typeof tweet.text === 'string' ? tweet.text : "",
+        rawText,
+        createdAt,
+        createdTimestamp,
+        replyingTo,
+        metrics,
+        poll,
+        article,
+        communityNote,
+        quote,
         isQuoted: Boolean(isQuoted),
-        mediaKind: videos.length > 0 ? 'video' : (photos.length > 0 ? 'photos' : 'none'),
+        mediaKind: computeMediaKind(videos, photos),
         videos,
         photos
       };
     }
 
-    function normalizeVxTwitter(vx, fallbackId, isQuoted) {
+    function wrapSinglePostAsThread(post, meta = {}) {
+      if (!post) return null;
+      const hasOwnMedia = (post.videos?.length || 0) > 0 || (post.photos?.length || 0) > 0;
+      const quoteHasMedia = Boolean(post.quote && ((post.quote.videos?.length || 0) > 0 || (post.quote.photos?.length || 0) > 0));
+      return {
+        ...post,
+        focalTweetId: post.id,
+        posts: [post],
+        isThread: false,
+        isQuoted: Boolean(post.isQuoted || (!hasOwnMedia && quoteHasMedia)),
+        threadSource: meta.threadSource || 'fxtwitter-v2',
+        threadUnavailable: Boolean(meta.threadUnavailable),
+        isSampleFallback: Boolean(meta.isSampleFallback)
+      };
+    }
+
+    function normalizeFxThreadResponse(raw, fallbackId, options = {}) {
+      if (!raw || typeof raw !== 'object') return null;
+
+      // Support both FxTwitter API v2 (`status` + `thread`) and legacy v1 (`tweet`)
+      const focalRaw = raw.status || raw.tweet || null;
+      if (focalRaw && focalRaw.type === 'tombstone') {
+        return null;
+      }
+
+      const focalPost = focalRaw ? normalizeFxTwitter(focalRaw, fallbackId, false, 0) : null;
+      const rawThread = Array.isArray(raw.thread) && raw.thread.length > 0 ? raw.thread : null;
+
+      let posts = [];
+      if (rawThread) {
+        const seenIds = new Set();
+        rawThread.forEach((entry, idx) => {
+          const norm = normalizeFxTwitter(entry, idx === 0 ? fallbackId : `${fallbackId}_${idx}`, false, 0);
+          if (!norm) return;
+          if (!norm.isTombstone) {
+            if (seenIds.has(norm.id)) return;
+            seenIds.add(norm.id);
+          }
+          posts.push(norm);
+        });
+        if (focalPost && !focalPost.isTombstone && !seenIds.has(focalPost.id)) {
+          posts.push(focalPost);
+        }
+      } else if (focalPost) {
+        posts = [focalPost];
+      }
+
+      if (posts.length === 0) return null;
+
+      const primaryPost = focalPost || posts.find(p => !p.isTombstone) || posts[0];
+      const realPostCount = posts.filter(p => !p.isTombstone).length;
+      const isThread = posts.length > 1 && realPostCount > 1;
+      const hasOwnMedia = (primaryPost.videos?.length || 0) > 0 || (primaryPost.photos?.length || 0) > 0;
+      const quoteHasMedia = Boolean(
+        primaryPost.quote &&
+        ((primaryPost.quote.videos?.length || 0) > 0 || (primaryPost.quote.photos?.length || 0) > 0)
+      );
+
+      return {
+        ...primaryPost,
+        focalTweetId: primaryPost.id,
+        posts,
+        isThread,
+        isQuoted: Boolean(!isThread && !hasOwnMedia && quoteHasMedia),
+        threadSource: raw.status ? 'fxtwitter-v2' : 'fxtwitter-v1',
+        threadUnavailable: Boolean(options.threadUnavailable),
+        isSampleFallback: false
+      };
+    }
+
+    function normalizeVxTwitter(vx, fallbackId, isQuoted = false, depth = 0) {
       const mediaList = Array.isArray(vx.media_extended) ? vx.media_extended : [];
       const videoMedia = mediaList.filter(
         m => (m.type === 'video' || m.type === 'gif') && isSafeHttpsUrl(m.url)
@@ -2241,27 +2519,66 @@
         };
       });
 
-      let photos = [];
-      if (videos.length === 0) {
-        photos = mediaList
-          .filter(m => m.type === 'image' && isSafeHttpsUrl(m.url))
-          .map(m => ({
-            previewUrl: m.url,
-            fullUrl: upgradeTwitterImageUrl(m.url, 'orig') || m.url,
-            width: Number(m.size?.width) || 0,
-            height: Number(m.size?.height) || 0,
-            altText: typeof m.altText === 'string' ? m.altText : ''
-          }));
+      const photos = mediaList
+        .filter(m => m.type === 'image' && isSafeHttpsUrl(m.url))
+        .map(m => ({
+          previewUrl: m.url,
+          fullUrl: upgradeTwitterImageUrl(m.url, 'orig') || m.url,
+          width: Number(m.size?.width) || 0,
+          height: Number(m.size?.height) || 0,
+          altText: typeof m.altText === 'string' ? m.altText : ''
+        }));
+
+      const createdAt = typeof vx.date === 'string' ? vx.date : '';
+      let createdTimestamp = Number(vx.date_epoch) || 0;
+      if (!createdTimestamp && createdAt) {
+        const parsedMs = Date.parse(createdAt);
+        if (Number.isFinite(parsedMs)) createdTimestamp = Math.floor(parsedMs / 1000);
       }
+
+      const hasMetrics = vx.likes !== undefined || vx.retweets !== undefined || vx.replies !== undefined;
+      const metrics = hasMetrics
+        ? {
+            replies: Number(vx.replies) || 0,
+            reposts: Number(vx.retweets) || 0,
+            likes: Number(vx.likes) || 0,
+            views: 0,
+            bookmarks: 0,
+            quotes: 0
+          }
+        : null;
+
+      const replyingTo = (typeof vx.replyingTo === 'string' && vx.replyingTo.trim())
+        ? {
+            screenName: vx.replyingTo.trim(),
+            statusId: String(vx.replyingToID || '').replace(/\D/g, ''),
+            displayName: ''
+          }
+        : null;
+
+      const quote = (depth < 1 && vx.qrt && typeof vx.qrt === 'object')
+        ? normalizeVxTwitter(vx.qrt, vx.qrt.tweetID || fallbackId, true, depth + 1)
+        : null;
 
       return {
         id: String(vx.tweetID || fallbackId),
+        isTombstone: false,
+        tombstoneText: '',
         authorName: vx.user_name || vx.user_screen_name || "X User",
         authorHandle: vx.user_screen_name || "user",
         avatar: isSafeHttpsUrl(vx.user_profile_image_url) ? vx.user_profile_image_url : DEFAULT_AVATAR_URL,
-        text: vx.text || "",
+        text: typeof vx.text === 'string' ? vx.text : "",
+        rawText: null,
+        createdAt,
+        createdTimestamp,
+        replyingTo,
+        metrics,
+        poll: null,
+        article: null,
+        communityNote: null,
+        quote,
         isQuoted: Boolean(isQuoted),
-        mediaKind: videos.length > 0 ? 'video' : (photos.length > 0 ? 'photos' : 'none'),
+        mediaKind: computeMediaKind(videos, photos),
         videos,
         photos
       };
@@ -2359,6 +2676,75 @@
       return new Date(timestampMs).toLocaleDateString();
     }
 
+    function formatCompactCount(num) {
+      const n = Number(num);
+      if (!Number.isFinite(n) || n < 0) return "0";
+      if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(1).replace(/\.0$/, '')}B`;
+      if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
+      if (n >= 1_000) return `${(n / 1_000).toFixed(1).replace(/\.0$/, '')}K`;
+      return String(Math.round(n));
+    }
+
+    function formatPostTimestamp(tsSeconds, fallbackStr = '') {
+      if (tsSeconds && Number.isFinite(tsSeconds) && tsSeconds > 0) {
+        try {
+          const d = new Date(tsSeconds * 1000);
+          return d.toLocaleString(undefined, {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit'
+          });
+        } catch {
+          // Fall through
+        }
+      }
+      return typeof fallbackStr === 'string' ? fallbackStr : '';
+    }
+
+    function getPostPlainText(post) {
+      if (!post || post.isTombstone) return '';
+      const parts = [];
+      if (post.text && post.text.trim()) {
+        parts.push(post.text.trim());
+      }
+      if (post.article) {
+        if (post.article.title) parts.push(post.article.title);
+        if (Array.isArray(post.article.blocks) && post.article.blocks.length > 0) {
+          parts.push(post.article.blocks.map(b => b.text).join('\n\n'));
+        } else if (post.article.previewText) {
+          parts.push(post.article.previewText);
+        }
+      }
+      return parts.join('\n\n').trim();
+    }
+
+    function formatThreadAsPlainText(threadData) {
+      if (!threadData) return '';
+      const posts = Array.isArray(threadData.posts) && threadData.posts.length > 0
+        ? threadData.posts
+        : [threadData];
+      const realPosts = posts.filter(p => p && !p.isTombstone);
+      if (realPosts.length === 0) return '';
+      if (realPosts.length === 1) {
+        const mainText = getPostPlainText(realPosts[0]);
+        if (mainText) return mainText;
+        if (realPosts[0].quote) return getPostPlainText(realPosts[0].quote);
+        return '';
+      }
+
+      const headerAuthor = realPosts[0].authorName
+        ? `${realPosts[0].authorName} (@${realPosts[0].authorHandle})`
+        : `@${realPosts[0].authorHandle}`;
+      const lines = [`${headerAuthor} — Thread (${realPosts.length} posts)`];
+      realPosts.forEach((p, idx) => {
+        const body = getPostPlainText(p) || (p.videos?.length ? '[Video]' : (p.photos?.length ? '[Photo]' : '[Post]'));
+        lines.push(`\n${idx + 1}/${realPosts.length}:\n${body}`);
+      });
+      return lines.join('\n');
+    }
+
     function abortSizeProbes() {
       if (sizeProbeController) {
         sizeProbeController.abort();
@@ -2388,8 +2774,9 @@
           sizeTag.textContent = formatFileSize(bytes);
           sizeTag.title = `Exact file size (${bytes.toLocaleString()} bytes)`;
           sizeTag.classList.remove('hidden', 'animate-pulse');
-          if (tweetId && currentTweetData && currentTweetData.id === tweetId && !currentTweetData.isSampleFallback) {
-            persistHistoryExactSizes(tweetId, currentTweetData.videos);
+          const owner = getActiveMediaOwner();
+          if (tweetId && owner && owner.id === tweetId && currentTweetData && !currentTweetData.isSampleFallback) {
+            persistHistoryExactSizes(currentTweetData.id, owner.id, owner.videos);
           }
           return;
         }
@@ -2412,8 +2799,19 @@
     }
 
     /* =========================================================================
-     * RENDERING RESULTS (XSS-SAFE DOM CONSTRUCTION)
+     * RENDERING RESULTS: POSTS, THREAD TIMELINE & INLINE MEDIA WORKSPACE
      * ========================================================================= */
+    let activeVideoSlotState = null;
+
+    function parkVideoWorkspace() {
+      const parking = document.getElementById('videoWorkspaceParking');
+      const workspace = document.getElementById('videoWorkspace');
+      if (parking && workspace && workspace.parentNode !== parking) {
+        parking.appendChild(workspace);
+      }
+      activeVideoSlotState = null;
+    }
+
     function updateActiveDownloadsBanner() {
       const banner = document.getElementById('activeDownloadsBanner');
       const text = document.getElementById('activeDownloadsText');
@@ -2425,26 +2823,983 @@
       }
     }
 
+    function appendLinkifiedPlainText(container, text) {
+      if (!text) return;
+      const tokenRegex = /(https:\/\/[^\s<>()]+|(?<![a-zA-Z0-9_])@[a-zA-Z0-9_]{1,15}|(?<![a-zA-Z0-9_])#[a-zA-Z0-9_]+)/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tokenRegex.exec(text)) !== null) {
+        if (match.index > lastIndex) {
+          container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        }
+        const token = match[0];
+        if (token.startsWith('https://')) {
+          let cleanUrl = token;
+          let trailing = '';
+          while (/[.,!?;:)\]]$/.test(cleanUrl)) {
+            trailing = cleanUrl.slice(-1) + trailing;
+            cleanUrl = cleanUrl.slice(0, -1);
+          }
+          if (isSafeHttpsUrl(cleanUrl)) {
+            const a = document.createElement('a');
+            a.href = cleanUrl;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = "text-xblue hover:underline break-all";
+            a.textContent = cleanUrl.replace(/^https?:\/\//i, '');
+            container.appendChild(a);
+            if (trailing) container.appendChild(document.createTextNode(trailing));
+          } else {
+            container.appendChild(document.createTextNode(token));
+          }
+        } else if (token.startsWith('@')) {
+          const handle = token.slice(1);
+          const a = document.createElement('a');
+          a.href = `https://x.com/${encodeURIComponent(handle)}`;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = "text-xblue hover:underline font-medium";
+          a.textContent = token;
+          container.appendChild(a);
+        } else if (token.startsWith('#')) {
+          const tag = token.slice(1);
+          const a = document.createElement('a');
+          a.href = `https://x.com/hashtag/${encodeURIComponent(tag)}`;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = "text-xblue hover:underline font-medium";
+          a.textContent = token;
+          container.appendChild(a);
+        }
+        lastIndex = match.index + token.length;
+      }
+
+      if (lastIndex < text.length) {
+        container.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+    }
+
+    function renderFormattedPostText(container, post) {
+      container.textContent = '';
+      const hasMedia = (post.videos?.length || 0) > 0 || (post.photos?.length || 0) > 0;
+
+      if (post.rawText && typeof post.rawText.text === 'string' && Array.isArray(post.rawText.facets) && post.rawText.facets.length > 0) {
+        const fullStr = post.rawText.text;
+        const range = Array.isArray(post.rawText.displayTextRange) && post.rawText.displayTextRange.length === 2
+          ? post.rawText.displayTextRange
+          : [0, fullStr.length];
+        const rangeStart = Math.max(0, Math.min(Number(range[0]) || 0, fullStr.length));
+        const rangeEnd = Math.max(rangeStart, Math.min(Number(range[1]) || fullStr.length, fullStr.length));
+
+        const facets = [...post.rawText.facets]
+          .filter(f => f && Array.isArray(f.indices) && f.indices.length === 2)
+          .sort((a, b) => a.indices[0] - b.indices[0]);
+
+        let cursor = rangeStart;
+        facets.forEach(facet => {
+          const fStart = Math.max(rangeStart, Math.min(Number(facet.indices[0]) || 0, rangeEnd));
+          const fEnd = Math.max(fStart, Math.min(Number(facet.indices[1]) || 0, rangeEnd));
+          if (fStart < cursor || fStart === fEnd) return;
+
+          if (fStart > cursor) {
+            container.appendChild(document.createTextNode(fullStr.slice(cursor, fStart)));
+          }
+
+          const slice = fullStr.slice(fStart, fEnd);
+          const fType = String(facet.type || '').toLowerCase();
+
+          if (fType === 'media' && hasMedia) {
+            // Omit redundant trailing t.co media URL since media is rendered inline
+          } else if (fType === 'url') {
+            const target = facet.replacement || facet.original || slice;
+            if (isSafeHttpsUrl(target)) {
+              const a = document.createElement('a');
+              a.href = target;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.className = "text-xblue hover:underline break-all";
+              a.textContent = facet.display || target.replace(/^https?:\/\//i, '');
+              container.appendChild(a);
+            } else {
+              container.appendChild(document.createTextNode(facet.display || slice));
+            }
+          } else if (fType === 'mention') {
+            const handle = slice.replace(/^@/, '');
+            const a = document.createElement('a');
+            a.href = `https://x.com/${encodeURIComponent(handle)}`;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = "text-xblue hover:underline font-medium";
+            a.textContent = slice;
+            container.appendChild(a);
+          } else if (fType === 'hashtag' || fType === 'cashtag') {
+            const cleanTag = slice.replace(/^[#$]/, '');
+            const a = document.createElement('a');
+            a.href = fType === 'hashtag'
+              ? `https://x.com/hashtag/${encodeURIComponent(cleanTag)}`
+              : `https://x.com/search?q=${encodeURIComponent(slice)}`;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = "text-xblue hover:underline font-medium";
+            a.textContent = slice;
+            container.appendChild(a);
+          } else if (fType === 'bold') {
+            const strong = document.createElement('strong');
+            strong.textContent = slice;
+            container.appendChild(strong);
+          } else if (fType === 'italic') {
+            const em = document.createElement('em');
+            em.textContent = slice;
+            container.appendChild(em);
+          } else {
+            container.appendChild(document.createTextNode(slice));
+          }
+          cursor = fEnd;
+        });
+
+        if (cursor < rangeEnd) {
+          container.appendChild(document.createTextNode(fullStr.slice(cursor, rangeEnd)));
+        }
+
+        // Trim trailing whitespace left if a media facet was stripped
+        while (container.lastChild && container.lastChild.nodeType === Node.TEXT_NODE && !container.lastChild.textContent.trim()) {
+          container.removeChild(container.lastChild);
+        }
+        return;
+      }
+
+      if (post.text) {
+        appendLinkifiedPlainText(container, post.text);
+      }
+    }
+
+    function buildArticleElement(article) {
+      const box = document.createElement('div');
+      box.className = "rounded-xl border border-gray-200 dark:border-xborder bg-gray-50/70 dark:bg-xdark/70 overflow-hidden";
+
+      if (isSafeHttpsUrl(article.coverUrl)) {
+        const img = document.createElement('img');
+        img.src = article.coverUrl;
+        img.alt = article.title || 'Article cover';
+        img.loading = 'lazy';
+        img.className = "w-full max-h-64 object-cover border-b border-gray-200 dark:border-xborder";
+        box.appendChild(img);
+      }
+
+      const body = document.createElement('div');
+      body.className = "p-4 space-y-2.5";
+
+      const badgeRow = document.createElement('div');
+      badgeRow.className = "flex items-center space-x-1.5 text-[11px] font-semibold uppercase tracking-wider text-xblue";
+      const icon = document.createElement('i');
+      icon.className = "fa-solid fa-newspaper";
+      icon.setAttribute('aria-hidden', 'true');
+      const badgeLabel = document.createElement('span');
+      badgeLabel.textContent = "X Article";
+      badgeRow.append(icon, badgeLabel);
+      body.appendChild(badgeRow);
+
+      if (article.title) {
+        const h4 = document.createElement('h4');
+        h4.className = "text-base sm:text-lg font-bold text-gray-900 dark:text-white leading-snug";
+        h4.textContent = article.title;
+        body.appendChild(h4);
+      }
+
+      if (Array.isArray(article.blocks) && article.blocks.length > 0) {
+        const blocksWrap = document.createElement('div');
+        blocksWrap.className = "space-y-2 text-sm text-gray-800 dark:text-gray-200 leading-relaxed";
+        article.blocks.forEach(block => {
+          const t = String(block.type || 'unstyled').toLowerCase();
+          if (t.includes('header')) {
+            const heading = document.createElement('h5');
+            heading.className = "font-bold text-gray-900 dark:text-white pt-1";
+            heading.textContent = block.text;
+            blocksWrap.appendChild(heading);
+          } else if (t.includes('blockquote')) {
+            const bq = document.createElement('blockquote');
+            bq.className = "border-l-2 border-xblue pl-3 italic text-gray-600 dark:text-gray-300";
+            bq.textContent = block.text;
+            blocksWrap.appendChild(bq);
+          } else if (t.includes('list-item')) {
+            const p = document.createElement('p');
+            p.className = "pl-3 before:content-['•'] before:mr-2 before:text-xblue";
+            p.textContent = block.text;
+            blocksWrap.appendChild(p);
+          } else {
+            const p = document.createElement('p');
+            p.className = "whitespace-pre-wrap break-words";
+            p.textContent = block.text;
+            blocksWrap.appendChild(p);
+          }
+        });
+        body.appendChild(blocksWrap);
+      } else if (article.previewText) {
+        const p = document.createElement('p');
+        p.className = "text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap break-words leading-relaxed";
+        p.textContent = article.previewText;
+        body.appendChild(p);
+      }
+
+      box.appendChild(body);
+      return box;
+    }
+
+    function buildPollElement(poll) {
+      const box = document.createElement('div');
+      box.className = "rounded-xl border border-gray-200 dark:border-xborder bg-gray-50/70 dark:bg-xdark/70 p-3.5 space-y-2.5";
+
+      const header = document.createElement('div');
+      header.className = "flex items-center space-x-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400";
+      const icon = document.createElement('i');
+      icon.className = "fa-solid fa-square-poll-horizontal text-xblue";
+      icon.setAttribute('aria-hidden', 'true');
+      const title = document.createElement('span');
+      title.textContent = "Poll";
+      header.append(icon, title);
+      box.appendChild(header);
+
+      const maxPct = Math.max(...poll.choices.map(c => Number(c.percentage) || 0), 0);
+      poll.choices.forEach(choice => {
+        const pct = Math.max(0, Math.min(100, Number(choice.percentage) || 0));
+        const isLeader = pct > 0 && pct === maxPct;
+
+        const row = document.createElement('div');
+        row.className = "relative rounded-lg border border-gray-200/80 dark:border-xborder overflow-hidden bg-white dark:bg-xcard px-3 py-2 flex items-center justify-between gap-2 text-xs";
+
+        const fill = document.createElement('div');
+        fill.className = isLeader
+          ? "absolute inset-y-0 left-0 bg-xblue/20 dark:bg-xblue/25 pointer-events-none"
+          : "absolute inset-y-0 left-0 bg-gray-200/60 dark:bg-gray-700/40 pointer-events-none";
+        fill.style.width = `${pct}%`;
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = `relative z-10 break-words ${isLeader ? 'font-bold text-gray-900 dark:text-white' : 'font-medium text-gray-700 dark:text-gray-200'}`;
+        labelSpan.textContent = choice.label;
+
+        const pctSpan = document.createElement('span');
+        pctSpan.className = `relative z-10 font-mono shrink-0 ${isLeader ? 'font-bold text-xblue' : 'text-gray-500 dark:text-gray-400'}`;
+        pctSpan.textContent = `${Math.round(pct * 10) / 10}%`;
+
+        row.append(fill, labelSpan, pctSpan);
+        box.appendChild(row);
+      });
+
+      const meta = document.createElement('p');
+      meta.className = "text-[11px] text-gray-500 dark:text-gray-400";
+      const parts = [];
+      if (poll.totalVotes >= 0) {
+        parts.push(`${poll.totalVotes.toLocaleString()} vote${poll.totalVotes === 1 ? '' : 's'}`);
+      }
+      if (poll.timeLeft) {
+        parts.push(poll.timeLeft);
+      }
+      meta.textContent = parts.join(' · ');
+      box.appendChild(meta);
+
+      return box;
+    }
+
+    function buildCommunityNoteElement(note) {
+      const box = document.createElement('div');
+      box.className = "rounded-xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/60 dark:bg-blue-950/30 p-3.5 space-y-1.5";
+
+      const header = document.createElement('div');
+      header.className = "flex items-center space-x-1.5 text-xs font-bold text-blue-900 dark:text-blue-200";
+      const icon = document.createElement('i');
+      icon.className = "fa-solid fa-circle-info text-xblue";
+      icon.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.textContent = "Readers added context";
+      header.append(icon, label);
+
+      const textEl = document.createElement('p');
+      textEl.className = "text-xs text-gray-700 dark:text-gray-300 whitespace-pre-wrap break-words leading-relaxed";
+      appendLinkifiedPlainText(textEl, note.text);
+
+      box.append(header, textEl);
+      return box;
+    }
+
+    function buildMetricsBar(post, isThread) {
+      const footer = document.createElement('div');
+      footer.className = "pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-500 dark:text-gray-400";
+
+      const statsWrap = document.createElement('div');
+      statsWrap.className = "flex flex-wrap items-center gap-x-4 gap-y-1";
+
+      if (post.metrics) {
+        const items = [
+          { val: post.metrics.replies, icon: 'fa-regular fa-comment', label: 'Replies' },
+          { val: post.metrics.reposts, icon: 'fa-solid fa-retweet', label: 'Reposts' },
+          { val: post.metrics.likes, icon: 'fa-regular fa-heart', label: 'Likes' },
+          { val: post.metrics.views, icon: 'fa-regular fa-eye', label: 'Views', hideZero: true },
+          { val: post.metrics.bookmarks, icon: 'fa-regular fa-bookmark', label: 'Bookmarks', hideZero: true }
+        ];
+        items.forEach(item => {
+          if (item.hideZero && !(item.val > 0)) return;
+          const span = document.createElement('span');
+          span.className = "inline-flex items-center space-x-1";
+          span.title = `${item.label}: ${Number(item.val || 0).toLocaleString()}`;
+          const ic = document.createElement('i');
+          ic.className = `${item.icon} text-[11px]`;
+          ic.setAttribute('aria-hidden', 'true');
+          const txt = document.createElement('span');
+          txt.textContent = formatCompactCount(item.val || 0);
+          span.append(ic, txt);
+          statsWrap.appendChild(span);
+        });
+      }
+
+      footer.appendChild(statsWrap);
+
+      if (isThread) {
+        const actions = document.createElement('div');
+        actions.className = "flex items-center space-x-2";
+
+        const postText = getPostPlainText(post);
+        if (postText) {
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = "inline-flex items-center space-x-1 px-2 py-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 font-medium transition";
+          copyBtn.title = "Copy this post's text";
+          const ic = document.createElement('i');
+          ic.className = "fa-regular fa-copy text-[10px]";
+          ic.setAttribute('aria-hidden', 'true');
+          const lbl = document.createElement('span');
+          lbl.textContent = "Copy";
+          copyBtn.append(ic, lbl);
+          copyBtn.onclick = async () => {
+            const ok = await copyToClipboard(postText);
+            showToast(ok ? "Post text copied!" : "Copy failed — select and copy manually", !ok);
+          };
+          actions.appendChild(copyBtn);
+        }
+
+        const safeHandle = sanitizeFilenamePart(post.authorHandle, 'i');
+        const safeId = String(post.id || '').replace(/\D/g, '');
+        if (safeId) {
+          const openLink = document.createElement('a');
+          openLink.href = `https://x.com/${safeHandle}/status/${safeId}`;
+          openLink.target = '_blank';
+          openLink.rel = 'noopener noreferrer';
+          openLink.className = "inline-flex items-center space-x-1 px-2 py-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 font-medium transition";
+          openLink.title = "Open this post on X";
+          const ic = document.createElement('i');
+          ic.className = "fa-solid fa-arrow-up-right-from-square text-[10px]";
+          ic.setAttribute('aria-hidden', 'true');
+          const lbl = document.createElement('span');
+          lbl.textContent = "X";
+          openLink.append(ic, lbl);
+          actions.appendChild(openLink);
+        }
+
+        footer.appendChild(actions);
+      }
+
+      return statsWrap.childNodes.length > 0 || footer.childNodes.length > 1 ? footer : null;
+    }
+
+    function buildPhotoGalleryElement(ownerPost, isPrimaryGallery) {
+      const photos = ownerPost?.photos || [];
+      if (!photos.length) return null;
+
+      const container = document.createElement('div');
+      if (isPrimaryGallery) container.id = 'photoGalleryContainer';
+      container.className = "space-y-3";
+
+      const headerRow = document.createElement('div');
+      headerRow.className = "flex flex-wrap items-center justify-between gap-2";
+
+      const titleWrap = document.createElement('div');
+      titleWrap.className = "flex items-center space-x-2";
+      const icon = document.createElement('i');
+      icon.className = "fa-regular fa-images text-xblue";
+      icon.setAttribute('aria-hidden', 'true');
+      const header = document.createElement('h4');
+      if (isPrimaryGallery) header.id = 'photoCountHeader';
+      header.className = "text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300";
+      header.textContent = `${photos.length} Photo${photos.length === 1 ? '' : 's'} Found`;
+      titleWrap.append(icon, header);
+
+      const saveAllBtn = document.createElement('button');
+      saveAllBtn.type = 'button';
+      if (isPrimaryGallery) saveAllBtn.id = 'saveAllPhotosBtn';
+      saveAllBtn.className = "px-3 py-1.5 rounded-xl bg-xblue hover:bg-xbluehover text-white text-xs font-semibold transition inline-flex items-center space-x-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-xblue";
+      const dlAllIcon = document.createElement('i');
+      dlAllIcon.className = "fa-solid fa-download text-[11px]";
+      dlAllIcon.setAttribute('aria-hidden', 'true');
+      const dlAllText = document.createElement('span');
+      dlAllText.textContent = photos.length > 1 ? "Save All Photos" : "Save Photo";
+      saveAllBtn.append(dlAllIcon, dlAllText);
+      saveAllBtn.onclick = () => downloadAllPhotos(ownerPost, saveAllBtn);
+
+      headerRow.append(titleWrap, saveAllBtn);
+
+      const grid = document.createElement('div');
+      if (isPrimaryGallery) grid.id = 'photoGalleryGrid';
+      grid.className = photos.length === 1
+        ? "grid grid-cols-1 gap-4"
+        : "grid grid-cols-1 sm:grid-cols-2 gap-4";
+
+      photos.forEach((photo, idx) => {
+        const card = document.createElement('div');
+        card.className = "rounded-xl border border-gray-200 dark:border-xborder bg-gray-50 dark:bg-xdark overflow-hidden flex flex-col";
+
+        const imgWrap = document.createElement('div');
+        imgWrap.className = "relative bg-black/5 dark:bg-black/40 aspect-video flex items-center justify-center overflow-hidden";
+
+        const img = document.createElement('img');
+        img.src = photo.previewUrl;
+        img.alt = photo.altText || `Photo ${idx + 1}`;
+        img.loading = "lazy";
+        img.className = "w-full h-full object-contain max-h-72";
+        imgWrap.appendChild(img);
+
+        if (photo.width > 0 && photo.height > 0) {
+          const dimBadge = document.createElement('span');
+          dimBadge.className = "absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-white text-[10px] font-mono font-semibold";
+          dimBadge.textContent = `${photo.width}×${photo.height}`;
+          imgWrap.appendChild(dimBadge);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = "p-2.5 flex items-center gap-2";
+
+        const saveBtn = document.createElement('button');
+        saveBtn.type = "button";
+        saveBtn.className = "flex-1 py-2 px-3 rounded-lg bg-xblue hover:bg-xbluehover text-white text-xs font-semibold transition flex items-center justify-center space-x-1.5";
+        const dlIcon = document.createElement('i');
+        dlIcon.className = "fa-solid fa-download text-[11px]";
+        dlIcon.setAttribute('aria-hidden', 'true');
+        const dlText = document.createElement('span');
+        dlText.textContent = "Save Full-Res";
+        saveBtn.append(dlIcon, dlText);
+        saveBtn.onclick = () => downloadSinglePhoto(photo, idx, saveBtn, ownerPost);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = "button";
+        copyBtn.title = "Copy full-resolution image URL";
+        copyBtn.setAttribute('aria-label', `Copy photo ${idx + 1} URL`);
+        copyBtn.className = "p-2 rounded-lg bg-white dark:bg-xcard border border-gray-200 dark:border-xborder hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition";
+        const cpIcon = document.createElement('i');
+        cpIcon.className = "fa-regular fa-copy text-xs";
+        cpIcon.setAttribute('aria-hidden', 'true');
+        copyBtn.appendChild(cpIcon);
+        copyBtn.onclick = async () => {
+          const ok = await copyToClipboard(photo.fullUrl || photo.previewUrl);
+          showToast(ok ? "Full-res photo URL copied!" : "Copy failed — select and copy manually", !ok);
+        };
+
+        actions.append(saveBtn, copyBtn);
+        card.append(imgWrap, actions);
+        grid.appendChild(card);
+      });
+
+      container.append(headerRow, grid);
+      return container;
+    }
+
+    function renderCollapsedVideoCard(slotEl, ownerPost) {
+      slotEl.textContent = '';
+      const firstVid = ownerPost.videos[0];
+      const vidCount = ownerPost.videos.length;
+
+      const card = document.createElement('div');
+      card.className = "rounded-xl border border-gray-200 dark:border-xborder bg-gray-50 dark:bg-xdark p-3 flex flex-col sm:flex-row items-center gap-3";
+      card.setAttribute('data-collapsed-video-for', ownerPost.id);
+
+      const thumbWrap = document.createElement('div');
+      thumbWrap.className = "relative w-full sm:w-36 aspect-video rounded-lg overflow-hidden bg-black flex items-center justify-center shrink-0 border border-gray-200 dark:border-xborder";
+
+      if (isSafeHttpsUrl(firstVid.thumb)) {
+        const img = document.createElement('img');
+        img.src = firstVid.thumb;
+        img.alt = "Video cover thumbnail";
+        img.loading = "lazy";
+        img.className = "w-full h-full object-cover opacity-85";
+        thumbWrap.appendChild(img);
+      }
+
+      const playOverlay = document.createElement('div');
+      playOverlay.className = "absolute inset-0 flex items-center justify-center bg-black/25";
+      const playCircle = document.createElement('span');
+      playCircle.className = "w-10 h-10 rounded-full bg-xblue/90 text-white flex items-center justify-center shadow-md";
+      const playIc = document.createElement('i');
+      playIc.className = "fa-solid fa-play text-sm ml-0.5";
+      playIc.setAttribute('aria-hidden', 'true');
+      playCircle.appendChild(playIc);
+      playOverlay.appendChild(playCircle);
+      thumbWrap.appendChild(playOverlay);
+
+      const badgeText = firstVid.type === 'gif' ? 'GIF' : formatDuration(firstVid.duration);
+      if (badgeText) {
+        const badge = document.createElement('span');
+        badge.className = "absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-white text-[10px] font-mono font-semibold";
+        badge.textContent = badgeText;
+        thumbWrap.appendChild(badge);
+      }
+
+      const info = document.createElement('div');
+      info.className = "flex-1 min-w-0 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2.5";
+
+      const meta = document.createElement('div');
+      meta.className = "min-w-0";
+      const title = document.createElement('p');
+      title.className = "text-xs font-bold text-gray-900 dark:text-white";
+      title.textContent = vidCount > 1
+        ? `${vidCount} Videos attached to this post`
+        : (firstVid.type === 'gif' ? 'Animated GIF attached' : 'Video attached to this post');
+      const sub = document.createElement('p');
+      sub.className = "text-[11px] text-gray-500 dark:text-gray-400 mt-0.5";
+      const bestRes = firstVid.resolutions?.slice(-1)[0];
+      sub.textContent = firstVid.isHlsOnly
+        ? "HLS adaptive stream (.m3u8)"
+        : (bestRes ? `Up to ${bestRes.width}×${bestRes.height} MP4 · Preview, Trim & Download` : "Preview, Trim & Download MP4");
+      meta.append(title, sub);
+
+      const activateBtn = document.createElement('button');
+      activateBtn.type = 'button';
+      activateBtn.className = "px-3.5 py-2 rounded-xl bg-xblue hover:bg-xbluehover text-white text-xs font-semibold transition inline-flex items-center justify-center space-x-1.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-xblue";
+      const btnIc = document.createElement('i');
+      btnIc.className = "fa-solid fa-circle-play text-xs";
+      btnIc.setAttribute('aria-hidden', 'true');
+      const btnLbl = document.createElement('span');
+      btnLbl.textContent = "Load Player & Downloads";
+      activateBtn.append(btnIc, btnLbl);
+      activateBtn.onclick = () => activateVideoWorkspaceInSlot(ownerPost, slotEl);
+
+      info.append(meta, activateBtn);
+      card.append(thumbWrap, info);
+      slotEl.appendChild(card);
+    }
+
+    function activateVideoWorkspaceInSlot(ownerPost, slotEl) {
+      if (!ownerPost || !ownerPost.videos?.length || !slotEl) return;
+
+      const prevState = activeVideoSlotState;
+      if (prevState && prevState.slotEl === slotEl && activeMediaOwner === ownerPost) {
+        return;
+      }
+
+      abortSizeProbes();
+      stopInlineVideo();
+      parkVideoWorkspace();
+
+      if (prevState && prevState.slotEl && prevState.slotEl.isConnected && prevState.owner) {
+        renderCollapsedVideoCard(prevState.slotEl, prevState.owner);
+      }
+
+      const workspace = document.getElementById('videoWorkspace');
+      slotEl.textContent = '';
+      slotEl.appendChild(workspace);
+
+      activeMediaOwner = ownerPost;
+      activeVideoIndex = 0;
+      activeVideoSlotState = { owner: ownerPost, slotEl };
+
+      renderMultiVideoTabs();
+      renderActiveVideoMedia();
+    }
+
+    function attachPostMediaElements(container, post, state) {
+      // Inline Video Slot
+      if (Array.isArray(post.videos) && post.videos.length > 0) {
+        const videoSlot = document.createElement('div');
+        videoSlot.className = "w-full";
+        videoSlot.setAttribute('data-video-slot-for', post.id);
+        container.appendChild(videoSlot);
+
+        if (state.initialVideoOwner === post && !state.pendingInitialVideoMount) {
+          state.pendingInitialVideoMount = { post, slotEl: videoSlot };
+        } else {
+          renderCollapsedVideoCard(videoSlot, post);
+        }
+      }
+
+      // Inline Photo Gallery
+      if (Array.isArray(post.photos) && post.photos.length > 0) {
+        const isPrimary = !state.primaryPhotoAssigned;
+        if (isPrimary) state.primaryPhotoAssigned = true;
+        const galleryEl = buildPhotoGalleryElement(post, isPrimary);
+        if (galleryEl) container.appendChild(galleryEl);
+      }
+    }
+
+    function buildQuotedPostCard(quotePost, state) {
+      const card = document.createElement('div');
+      card.className = "rounded-xl border border-gray-200 dark:border-xborder bg-gray-50/70 dark:bg-xdark/70 p-3.5 sm:p-4 space-y-3";
+      card.setAttribute('data-quoted-post-id', quotePost.id);
+
+      const header = document.createElement('div');
+      header.className = "flex flex-wrap items-center justify-between gap-2";
+
+      const authorWrap = document.createElement('div');
+      authorWrap.className = "flex items-center space-x-2 min-w-0";
+
+      const av = document.createElement('img');
+      av.src = isSafeHttpsUrl(quotePost.avatar) ? quotePost.avatar : DEFAULT_AVATAR_URL;
+      av.alt = `${quotePost.authorName} avatar`;
+      av.className = "w-6 h-6 rounded-full object-cover bg-gray-200 dark:bg-gray-700 shrink-0";
+      av.onerror = () => {
+        if (av.src !== DEFAULT_AVATAR_URL) av.src = DEFAULT_AVATAR_URL;
+      };
+
+      const nameEl = document.createElement('span');
+      nameEl.className = "text-xs font-bold text-gray-900 dark:text-white truncate";
+      nameEl.textContent = quotePost.authorName;
+
+      const handleEl = document.createElement('span');
+      handleEl.className = "text-xs text-gray-500 dark:text-gray-400 truncate";
+      handleEl.textContent = `@${quotePost.authorHandle}`;
+
+      const badge = document.createElement('span');
+      badge.className = "px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 inline-flex items-center space-x-1 shrink-0";
+      const qIc = document.createElement('i');
+      qIc.className = "fa-solid fa-quote-left text-[8px]";
+      qIc.setAttribute('aria-hidden', 'true');
+      const qTxt = document.createElement('span');
+      qTxt.textContent = "Quoted Post";
+      badge.append(qIc, qTxt);
+
+      authorWrap.append(av, nameEl, handleEl, badge);
+      header.appendChild(authorWrap);
+
+      const safeId = String(quotePost.id || '').replace(/\D/g, '');
+      if (safeId) {
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = "text-[11px] font-semibold text-xblue hover:underline inline-flex items-center space-x-1 shrink-0";
+        openBtn.textContent = "Open Post";
+        openBtn.onclick = () => openTweetIdInApp(safeId, quotePost.authorHandle);
+        header.appendChild(openBtn);
+      }
+
+      card.appendChild(header);
+
+      if (quotePost.text || quotePost.rawText) {
+        const body = document.createElement('div');
+        body.className = "text-xs sm:text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words leading-relaxed";
+        renderFormattedPostText(body, quotePost);
+        if (body.childNodes.length > 0) card.appendChild(body);
+      }
+
+      if (quotePost.article) {
+        card.appendChild(buildArticleElement(quotePost.article));
+      }
+      if (quotePost.poll) {
+        card.appendChild(buildPollElement(quotePost.poll));
+      }
+
+      attachPostMediaElements(card, quotePost, state);
+      return card;
+    }
+
+    function buildPostCardElement(post, index, totalPosts, isThread, focalTweetId, state) {
+      const articleEl = document.createElement('article');
+      articleEl.setAttribute('data-post-id', post.id);
+
+      if (post.isTombstone) {
+        articleEl.className = "p-4 sm:px-6";
+        const box = document.createElement('div');
+        box.className = "flex items-center space-x-3 rounded-xl border border-dashed border-gray-300 dark:border-xborder bg-gray-50 dark:bg-xdark/60 px-4 py-3 text-xs text-gray-500 dark:text-gray-400";
+        const ic = document.createElement('i');
+        ic.className = "fa-solid fa-circle-info shrink-0";
+        ic.setAttribute('aria-hidden', 'true');
+        const txt = document.createElement('span');
+        txt.textContent = post.tombstoneText || "This post is unavailable.";
+        box.append(ic, txt);
+        articleEl.appendChild(box);
+        return articleEl;
+      }
+
+      const isFocal = isThread && post.id === focalTweetId && index > 0;
+      articleEl.className = isFocal
+        ? "p-4 sm:p-6 bg-blue-50/30 dark:bg-blue-950/15"
+        : "p-4 sm:p-6";
+
+      const outerRow = document.createElement('div');
+      outerRow.className = isThread ? "flex items-stretch gap-3" : "space-y-3.5";
+
+      let contentCol = outerRow;
+
+      if (isThread) {
+        // Left thread rail (avatar + vertical connector spine)
+        const rail = document.createElement('div');
+        rail.className = "flex flex-col items-center shrink-0";
+
+        const av = document.createElement('img');
+        av.src = isSafeHttpsUrl(post.avatar) ? post.avatar : DEFAULT_AVATAR_URL;
+        av.alt = `${post.authorName} avatar`;
+        av.className = "w-9 h-9 rounded-full object-cover bg-gray-200 dark:bg-gray-700 border border-gray-200 dark:border-gray-700 shrink-0";
+        av.onerror = () => {
+          if (av.src !== DEFAULT_AVATAR_URL) av.src = DEFAULT_AVATAR_URL;
+        };
+        rail.appendChild(av);
+
+        if (index < totalPosts - 1) {
+          const line = document.createElement('div');
+          line.className = "w-0.5 flex-1 bg-gray-200 dark:bg-xborder my-1.5 rounded-full min-h-[20px]";
+          line.setAttribute('aria-hidden', 'true');
+          rail.appendChild(line);
+        }
+
+        contentCol = document.createElement('div');
+        contentCol.className = "flex-1 min-w-0 space-y-3";
+        outerRow.append(rail, contentCol);
+
+        // Per-post author + position header in thread mode
+        const metaRow = document.createElement('div');
+        metaRow.className = "flex flex-wrap items-center justify-between gap-2";
+
+        const authorInfo = document.createElement('div');
+        authorInfo.className = "flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0";
+
+        const nameEl = document.createElement('span');
+        nameEl.className = "text-sm font-bold text-gray-900 dark:text-white leading-tight truncate";
+        nameEl.textContent = post.authorName;
+
+        const handleEl = document.createElement('span');
+        handleEl.className = "text-xs text-gray-500 dark:text-gray-400 truncate";
+        handleEl.textContent = `@${post.authorHandle}`;
+
+        authorInfo.append(nameEl, handleEl);
+
+        const tsText = formatPostTimestamp(post.createdTimestamp, post.createdAt);
+        if (tsText) {
+          const timeEl = document.createElement('span');
+          timeEl.className = "text-[11px] text-gray-400 dark:text-gray-500";
+          timeEl.textContent = `· ${tsText}`;
+          authorInfo.appendChild(timeEl);
+        }
+
+        const rightPills = document.createElement('div');
+        rightPills.className = "flex items-center space-x-1.5 shrink-0";
+
+        if (isFocal) {
+          const focalPill = document.createElement('span');
+          focalPill.className = "px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 dark:bg-blue-900/60 text-xblue";
+          focalPill.textContent = "Linked Post";
+          rightPills.appendChild(focalPill);
+        }
+
+        const posPill = document.createElement('span');
+        posPill.className = "px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300";
+        posPill.textContent = `${index + 1}/${totalPosts}`;
+        rightPills.appendChild(posPill);
+
+        metaRow.append(authorInfo, rightPills);
+        contentCol.appendChild(metaRow);
+      } else {
+        // Single-post metadata strip (replying-to + timestamp)
+        const tsText = formatPostTimestamp(post.createdTimestamp, post.createdAt);
+        if (tsText || post.replyingTo) {
+          const subMeta = document.createElement('div');
+          subMeta.className = "flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 dark:text-gray-400";
+
+          if (post.replyingTo && (post.replyingTo.screenName || post.replyingTo.statusId)) {
+            const replyWrap = document.createElement('span');
+            replyWrap.className = "inline-flex items-center space-x-1.5";
+            const rIc = document.createElement('i');
+            rIc.className = "fa-solid fa-reply text-[10px] text-gray-400";
+            rIc.setAttribute('aria-hidden', 'true');
+            replyWrap.appendChild(rIc);
+
+            const rTxt = document.createElement('span');
+            rTxt.textContent = "Replying to ";
+            replyWrap.appendChild(rTxt);
+
+            if (post.replyingTo.statusId) {
+              const parentBtn = document.createElement('button');
+              parentBtn.type = 'button';
+              parentBtn.className = "text-xblue hover:underline font-semibold";
+              parentBtn.textContent = post.replyingTo.screenName ? `@${post.replyingTo.screenName}` : 'parent post';
+              parentBtn.title = "Open parent post in viewer";
+              parentBtn.onclick = () => openTweetIdInApp(post.replyingTo.statusId, post.replyingTo.screenName || 'i');
+              replyWrap.appendChild(parentBtn);
+            } else {
+              const handleSpan = document.createElement('span');
+              handleSpan.className = "text-xblue font-medium";
+              handleSpan.textContent = `@${post.replyingTo.screenName}`;
+              replyWrap.appendChild(handleSpan);
+            }
+            subMeta.appendChild(replyWrap);
+          }
+
+          if (tsText) {
+            const timeEl = document.createElement('time');
+            timeEl.className = "text-[11px] text-gray-400 dark:text-gray-500";
+            timeEl.textContent = tsText;
+            subMeta.appendChild(timeEl);
+          }
+
+          contentCol.appendChild(subMeta);
+        }
+      }
+
+      // Replying-to note on the first post of a thread (if the thread itself replies to someone else)
+      if (isThread && index === 0 && post.replyingTo && post.replyingTo.screenName &&
+          post.replyingTo.screenName.toLowerCase() !== (post.authorHandle || '').toLowerCase()) {
+        const replyLine = document.createElement('div');
+        replyLine.className = "text-xs text-gray-500 dark:text-gray-400 flex items-center space-x-1.5";
+        const rIc = document.createElement('i');
+        rIc.className = "fa-solid fa-reply text-[10px]";
+        rIc.setAttribute('aria-hidden', 'true');
+        const rTxt = document.createElement('span');
+        rTxt.textContent = "Replying to ";
+        replyLine.append(rIc, rTxt);
+        if (post.replyingTo.statusId) {
+          const parentBtn = document.createElement('button');
+          parentBtn.type = 'button';
+          parentBtn.className = "text-xblue hover:underline font-semibold";
+          parentBtn.textContent = `@${post.replyingTo.screenName}`;
+          parentBtn.onclick = () => openTweetIdInApp(post.replyingTo.statusId, post.replyingTo.screenName);
+          replyLine.appendChild(parentBtn);
+        } else {
+          const sp = document.createElement('span');
+          sp.className = "text-xblue font-medium";
+          sp.textContent = `@${post.replyingTo.screenName}`;
+          replyLine.appendChild(sp);
+        }
+        contentCol.appendChild(replyLine);
+      }
+
+      // Full untruncated post text
+      if (post.text || post.rawText) {
+        const bodyEl = document.createElement('div');
+        bodyEl.className = "text-sm sm:text-[15px] text-gray-900 dark:text-gray-100 whitespace-pre-wrap break-words leading-relaxed";
+        bodyEl.setAttribute('data-post-text', 'true');
+        renderFormattedPostText(bodyEl, post);
+        if (bodyEl.childNodes.length > 0) {
+          contentCol.appendChild(bodyEl);
+        }
+      }
+
+      // X Article
+      if (post.article) {
+        contentCol.appendChild(buildArticleElement(post.article));
+      }
+
+      // Poll
+      if (post.poll) {
+        contentCol.appendChild(buildPollElement(post.poll));
+      }
+
+      // Community Note
+      if (post.communityNote) {
+        contentCol.appendChild(buildCommunityNoteElement(post.communityNote));
+      }
+
+      // Inline Media (Video workspace / collapsed card + Photo gallery)
+      attachPostMediaElements(contentCol, post, state);
+
+      // Embedded Quoted Post Card (with its own text & inline media)
+      if (post.quote && !post.quote.isTombstone) {
+        contentCol.appendChild(buildQuotedPostCard(post.quote, state));
+      }
+
+      // Metrics & per-post footer actions
+      const metricsBar = buildMetricsBar(post, isThread);
+      if (metricsBar) {
+        contentCol.appendChild(metricsBar);
+      }
+
+      articleEl.appendChild(outerRow);
+      return articleEl;
+    }
+
+    function findDefaultVideoOwner(threadData) {
+      const posts = Array.isArray(threadData.posts) && threadData.posts.length > 0
+        ? threadData.posts
+        : [threadData];
+      const focal = posts.find(p => p && p.id === threadData.focalTweetId) || posts.find(p => p && !p.isTombstone);
+
+      if (focal?.videos?.length > 0) return focal;
+      if (focal?.quote?.videos?.length > 0) return focal.quote;
+
+      for (const p of posts) {
+        if (!p || p.isTombstone) continue;
+        if (p.videos?.length > 0) return p;
+        if (p.quote?.videos?.length > 0) return p.quote;
+      }
+      return null;
+    }
+
+    function countThreadMedia(posts) {
+      let videoCount = 0;
+      let photoCount = 0;
+      let hasArticle = false;
+      let hasPoll = false;
+
+      posts.forEach(p => {
+        if (!p || p.isTombstone) return;
+        videoCount += p.videos?.length || 0;
+        photoCount += p.photos?.length || 0;
+        if (p.quote && !p.quote.isTombstone) {
+          videoCount += p.quote.videos?.length || 0;
+          photoCount += p.quote.photos?.length || 0;
+        }
+        if (p.article) hasArticle = true;
+        if (p.poll) hasPoll = true;
+      });
+      return { videoCount, photoCount, hasArticle, hasPoll };
+    }
+
     function renderTweetResults() {
       if (!currentTweetData) return;
 
       abortSizeProbes();
+      stopInlineVideo();
+      parkVideoWorkspace();
+      activeMediaOwner = null;
       updateActiveDownloadsBanner();
 
-      // Author & Post Context
-      const avatarEl = document.getElementById('authorAvatar');
-      avatarEl.src = isSafeHttpsUrl(currentTweetData.avatar) ? currentTweetData.avatar : DEFAULT_AVATAR_URL;
-      document.getElementById('tweetAuthorName').textContent = currentTweetData.authorName;
-      document.getElementById('tweetAuthorHandle').textContent = `@${currentTweetData.authorHandle}`;
-      document.getElementById('tweetSnippet').textContent = currentTweetData.text || "Media post on X";
+      const posts = Array.isArray(currentTweetData.posts) && currentTweetData.posts.length > 0
+        ? currentTweetData.posts
+        : [currentTweetData];
+      const realPosts = posts.filter(p => p && !p.isTombstone);
+      const isThread = Boolean(currentTweetData.isThread && realPosts.length > 1);
+      const headerPost = isThread ? (realPosts[0] || currentTweetData) : (realPosts.find(p => p.id === currentTweetData.focalTweetId) || realPosts[0] || currentTweetData);
 
+      // Author & Post Context Header
+      const avatarEl = document.getElementById('authorAvatar');
+      avatarEl.src = isSafeHttpsUrl(headerPost.avatar) ? headerPost.avatar : DEFAULT_AVATAR_URL;
+      document.getElementById('tweetAuthorName').textContent = headerPost.authorName;
+      document.getElementById('tweetAuthorHandle').textContent = `@${headerPost.authorHandle}`;
+
+      const snippetEl = document.getElementById('tweetSnippet');
+      if (isThread) {
+        snippetEl.textContent = `Thread of ${realPosts.length} posts · View full chain below`;
+      } else {
+        snippetEl.textContent = headerPost.text || (headerPost.article?.title) || "Post on X";
+      }
+
+      // Thread badge
+      const threadBadge = document.getElementById('threadBadge');
+      const threadBadgeText = document.getElementById('threadBadgeText');
+      if (isThread) {
+        threadBadgeText.textContent = `Thread · ${realPosts.length} Posts`;
+        threadBadge.classList.remove('hidden');
+      } else {
+        threadBadge.classList.add('hidden');
+      }
+
+      // Copy Text / Copy Thread button
       const copyCaptionBtn = document.getElementById('copyCaptionBtn');
-      if (currentTweetData.text && currentTweetData.text.trim().length > 0) {
+      const copyCaptionLabel = document.getElementById('copyCaptionLabel');
+      const copyableText = formatThreadAsPlainText(currentTweetData);
+      if (copyableText.length > 0) {
         copyCaptionBtn.classList.remove('hidden');
+        if (copyCaptionLabel) {
+          copyCaptionLabel.textContent = isThread ? "Copy Thread" : "Copy Text";
+        }
+        copyCaptionBtn.title = isThread ? "Copy full thread text" : "Copy post text";
       } else {
         copyCaptionBtn.classList.add('hidden');
       }
 
+      // Quoted media badge (when single post's media comes from its quoted post)
       const quotedBadge = document.getElementById('quotedBadge');
       if (currentTweetData.isQuoted) {
         quotedBadge.classList.remove('hidden');
@@ -2452,36 +3807,69 @@
         quotedBadge.classList.add('hidden');
       }
 
-      const viewOnXLink = document.getElementById('viewOnXLink');
-      const safeHandle = sanitizeFilenamePart(currentTweetData.authorHandle, 'i');
-      const safeId = String(currentTweetData.id).replace(/\D/g, '');
-      viewOnXLink.href = safeId ? `https://x.com/${safeHandle}/status/${safeId}` : 'https://x.com';
-
-      const isPhotoMode = currentTweetData.mediaKind === 'photos' ||
-        ((currentTweetData.videos?.length || 0) === 0 && (currentTweetData.photos?.length || 0) > 0);
-
-      if (isPhotoMode) {
-        const photoCount = currentTweetData.photos.length;
-        document.getElementById('foundCountBadge').textContent =
-          photoCount > 1 ? `${photoCount} Photos Ready` : `1 Photo Ready`;
-        document.getElementById('multiVideoBar').classList.add('hidden');
-        document.getElementById('resultsLayoutGrid').classList.add('hidden');
-        document.getElementById('photoGalleryContainer').classList.remove('hidden');
-        stopInlineVideo();
-        renderPhotoGallery();
-        document.getElementById('resultSection').classList.remove('hidden');
-        return;
+      // Thread fallback notice (when loaded via backup single-post API)
+      const fallbackBanner = document.getElementById('threadFallbackBanner');
+      if (currentTweetData.threadUnavailable && !isThread) {
+        fallbackBanner.classList.remove('hidden');
+      } else {
+        fallbackBanner.classList.add('hidden');
       }
 
-      document.getElementById('photoGalleryContainer').classList.add('hidden');
-      document.getElementById('resultsLayoutGrid').classList.remove('hidden');
+      // Canonical View on X link
+      const viewOnXLink = document.getElementById('viewOnXLink');
+      const safeHandle = sanitizeFilenamePart(currentTweetData.authorHandle, 'i');
+      const safeId = String(currentTweetData.focalTweetId || currentTweetData.id).replace(/\D/g, '');
+      viewOnXLink.href = safeId ? `https://x.com/${safeHandle}/status/${safeId}` : 'https://x.com';
 
-      const totalVideos = currentTweetData.videos.length;
-      document.getElementById('foundCountBadge').textContent =
-        totalVideos > 1 ? `${totalVideos} Videos Ready` : `1 Video Ready`;
+      // Summary count badge
+      const { videoCount, photoCount, hasArticle, hasPoll } = countThreadMedia(posts);
+      const foundBadge = document.getElementById('foundCountBadge');
+      if (videoCount > 0 && photoCount > 0) {
+        foundBadge.textContent = `${videoCount} Video${videoCount === 1 ? '' : 's'} · ${photoCount} Photo${photoCount === 1 ? '' : 's'}`;
+      } else if (videoCount > 0) {
+        foundBadge.textContent = videoCount > 1 ? `${videoCount} Videos Ready` : `1 Video Ready`;
+      } else if (photoCount > 0) {
+        foundBadge.textContent = photoCount > 1 ? `${photoCount} Photos Ready` : `1 Photo Ready`;
+      } else if (isThread) {
+        foundBadge.textContent = `${realPosts.length} Posts Ready`;
+      } else if (hasArticle) {
+        foundBadge.textContent = 'Article Ready';
+      } else if (hasPoll) {
+        foundBadge.textContent = 'Poll Ready';
+      } else {
+        foundBadge.textContent = 'Text Post';
+      }
 
-      renderMultiVideoTabs();
-      renderActiveVideoMedia();
+      // Render Thread / Post Timeline
+      const timelineEl = document.getElementById('threadTimeline');
+      timelineEl.textContent = '';
+
+      const renderState = {
+        initialVideoOwner: findDefaultVideoOwner(currentTweetData),
+        pendingInitialVideoMount: null,
+        primaryPhotoAssigned: false
+      };
+
+      const totalVisible = posts.length;
+      posts.forEach((post, idx) => {
+        const card = buildPostCardElement(
+          post,
+          idx,
+          totalVisible,
+          isThread,
+          currentTweetData.focalTweetId || currentTweetData.id,
+          renderState
+        );
+        timelineEl.appendChild(card);
+      });
+
+      if (renderState.pendingInitialVideoMount) {
+        activateVideoWorkspaceInSlot(
+          renderState.pendingInitialVideoMount.post,
+          renderState.pendingInitialVideoMount.slotEl
+        );
+      }
+
       document.getElementById('resultSection').classList.remove('hidden');
     }
 
@@ -2489,7 +3877,8 @@
       const bar = document.getElementById('multiVideoBar');
       const tabsContainer = document.getElementById('multiVideoTabs');
       const dlAllBtn = document.getElementById('downloadAllVideosBtn');
-      const totalVideos = currentTweetData?.videos?.length || 0;
+      const owner = getActiveMediaOwner();
+      const totalVideos = owner?.videos?.length || 0;
 
       tabsContainer.textContent = '';
 
@@ -2498,7 +3887,7 @@
         return;
       }
 
-      currentTweetData.videos.forEach((vid, idx) => {
+      owner.videos.forEach((vid, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.setAttribute('role', 'tab');
@@ -2529,7 +3918,7 @@
         tabsContainer.appendChild(btn);
       });
 
-      const hasAnyMp4 = currentTweetData.videos.some(v => !v.isHlsOnly && v.resolutions?.length > 0);
+      const hasAnyMp4 = owner.videos.some(v => !v.isHlsOnly && v.resolutions?.length > 0);
       if (hasAnyMp4) {
         dlAllBtn.classList.remove('hidden');
       } else {
@@ -2540,13 +3929,14 @@
     }
 
     function renderActiveVideoMedia() {
-      if (!currentTweetData || !currentTweetData.videos?.length) return;
+      const owner = getActiveMediaOwner();
+      if (!owner || !owner.videos?.length) return;
 
       abortSizeProbes();
       sizeProbeController = new AbortController();
       const probeSignal = sizeProbeController.signal;
 
-      const activeVid = currentTweetData.videos[activeVideoIndex];
+      const activeVid = owner.videos[activeVideoIndex];
       const resList = activeVid.resolutions || [];
       const highestRes = resList[resList.length - 1] || {
         width: activeVid.width || 720,
@@ -2564,8 +3954,8 @@
       const toggleTrimBtn = document.getElementById('toggleTrimBtn');
 
       if (isLandscape) {
-        playerColumn.className = "w-full md:w-6/12 flex flex-col items-center";
-        actionsColumn.className = "w-full md:w-6/12 flex flex-col justify-between space-y-4";
+        playerColumn.className = "w-full md:w-5/12 flex flex-col items-center";
+        actionsColumn.className = "w-full md:w-7/12 flex flex-col justify-between space-y-4";
         playerFrame.className = "relative w-full max-w-full rounded-xl overflow-hidden bg-black shadow-md border border-gray-200 dark:border-xborder";
         playerMetaBar.className = "w-full mt-2.5 flex items-center justify-between gap-2 text-[11px] text-gray-400";
         if (trimControlsPanel) {
@@ -2687,7 +4077,7 @@
       sortedDesc.forEach((res, index) => {
         const { label: qualityBadge, cls: badgeColor } = getQualityBadge(res, activeVid.type);
         const estSize = estimateFileSize(res.bitrate, activeVid.duration);
-        const dlKey = getDownloadKey(currentTweetData.id, activeVideoIndex, res);
+        const dlKey = getDownloadKey(owner.id, activeVideoIndex, res);
         const isCompleted = completedDownloadKeys.has(dlKey);
         const existingActive = activeDownloads.get(dlKey);
 
@@ -2710,7 +4100,7 @@
         dlIcon.setAttribute('aria-hidden', 'true');
 
         const resText = document.createElement('span');
-        resText.className = "truncate";
+        resText.className = "whitespace-nowrap shrink-0";
         const hasDuplicateDims = (dimCounts.get(`${res.width}x${res.height}`) || 0) > 1;
         resText.textContent = hasDuplicateDims && res.bitrate > 0
           ? `${res.width} × ${res.height} (${(res.bitrate / 1000000).toFixed(1)}M)`
@@ -2756,7 +4146,7 @@
 
         // Kick off lightweight HEAD size probe
         sizeTagEntries.push({ res, sizeTag });
-        probeResolutionFileSize(res, activeVid, sizeTag, probeSignal, currentTweetData.id);
+        probeResolutionFileSize(res, activeVid, sizeTag, probeSignal, owner.id);
 
         // Preview This Resolution in Inline Player Button
         const previewBtn = document.createElement('button');
@@ -2830,7 +4220,7 @@
 
         progressBox.append(progressHeader, track);
 
-        // If this resolution already has an active background download (after switching tabs), bind to it!
+        // If this resolution already has an active background download (after switching tabs/posts), bind to it!
         if (existingActive) {
           dlBtn.disabled = true;
           dlBtn.classList.add('opacity-70', 'cursor-wait');
@@ -2846,10 +4236,10 @@
 
         dlBtn.onclick = () => triggerStreamedDownload({
           dlKey,
-          tweetId: currentTweetData.id,
+          tweetId: owner.id,
           videoIndex: activeVideoIndex,
-          totalVideos: currentTweetData.videos.length,
-          authorHandle: currentTweetData.authorHandle,
+          totalVideos: owner.videos.length,
+          authorHandle: owner.authorHandle,
           btnElement: dlBtn,
           dlIcon,
           progressBox,
@@ -3043,8 +4433,9 @@
             entry.ui.sizeTag.title = `Exact file size (${totalBytes.toLocaleString()} bytes)`;
             entry.ui.sizeTag.classList.remove('hidden', 'animate-pulse');
           }
-          if (tweetId && currentTweetData && currentTweetData.id === tweetId && !currentTweetData.isSampleFallback) {
-            persistHistoryExactSizes(tweetId, currentTweetData.videos);
+          const owner = getActiveMediaOwner();
+          if (tweetId && owner && owner.id === tweetId && currentTweetData && !currentTweetData.isSampleFallback) {
+            persistHistoryExactSizes(currentTweetData.id, owner.id, owner.videos);
           }
         }
 
@@ -3197,8 +4588,9 @@
     }
 
     async function downloadAllVideos() {
-      if (!currentTweetData || !Array.isArray(currentTweetData.videos)) return;
-      const mp4Videos = currentTweetData.videos
+      const owner = getActiveMediaOwner();
+      if (!owner || !Array.isArray(owner.videos)) return;
+      const mp4Videos = owner.videos
         .map((vid, idx) => ({ vid, idx }))
         .filter(({ vid }) => !vid.isHlsOnly && vid.resolutions?.length > 0);
 
@@ -3216,15 +4608,15 @@
         for (let i = 0; i < mp4Videos.length; i++) {
           const { vid, idx } = mp4Videos[i];
           const best = vid.resolutions[vid.resolutions.length - 1];
-          const dlKey = getDownloadKey(currentTweetData.id, idx, best);
+          const dlKey = getDownloadKey(owner.id, idx, best);
           showToast(`Downloading video ${i + 1} of ${mp4Videos.length}...`);
 
           const ok = await triggerStreamedDownload({
             dlKey,
-            tweetId: currentTweetData.id,
+            tweetId: owner.id,
             videoIndex: idx,
-            totalVideos: currentTweetData.videos.length,
-            authorHandle: currentTweetData.authorHandle,
+            totalVideos: owner.videos.length,
+            authorHandle: owner.authorHandle,
             res: best,
             url: best.url,
             width: best.width,
@@ -3242,7 +4634,8 @@
     }
 
     async function downloadActiveThumbnail() {
-      const activeVid = currentTweetData?.videos?.[activeVideoIndex];
+      const owner = getActiveMediaOwner();
+      const activeVid = owner?.videos?.[activeVideoIndex];
       if (!activeVid || !isSafeHttpsUrl(activeVid.thumb)) {
         showToast("No cover thumbnail available", true);
         return;
@@ -3275,10 +4668,10 @@
         else if (/[?&]format=webp/i.test(res.url)) ext = 'webp';
 
         const filename = buildMediaFilename({
-          handle: currentTweetData.authorHandle,
-          id: currentTweetData.id,
+          handle: owner.authorHandle,
+          id: owner.id,
           index: activeVideoIndex,
-          totalCount: currentTweetData.videos.length,
+          totalCount: owner.videos.length,
           resLabel: 'cover',
           ext
         });
@@ -3303,75 +4696,13 @@
     }
 
     /* =========================================================================
-     * PHOTO GALLERY FALLBACK & DOWNLOADS
+     * PHOTO DOWNLOADS (SCOPED PER POST / QUOTED POST)
      * ========================================================================= */
-    function renderPhotoGallery() {
-      const grid = document.getElementById('photoGalleryGrid');
-      const header = document.getElementById('photoCountHeader');
-      const photos = currentTweetData?.photos || [];
-      grid.textContent = '';
-
-      header.textContent = `${photos.length} Photo${photos.length === 1 ? '' : 's'} Found`;
-
-      photos.forEach((photo, idx) => {
-        const card = document.createElement('div');
-        card.className = "rounded-xl border border-gray-200 dark:border-xborder bg-gray-50 dark:bg-xdark overflow-hidden flex flex-col";
-
-        const imgWrap = document.createElement('div');
-        imgWrap.className = "relative bg-black/5 dark:bg-black/40 aspect-video flex items-center justify-center overflow-hidden";
-
-        const img = document.createElement('img');
-        img.src = photo.previewUrl;
-        img.alt = photo.altText || `Photo ${idx + 1}`;
-        img.loading = "lazy";
-        img.className = "w-full h-full object-contain max-h-64";
-        imgWrap.appendChild(img);
-
-        if (photo.width > 0 && photo.height > 0) {
-          const dimBadge = document.createElement('span');
-          dimBadge.className = "absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-white text-[10px] font-mono font-semibold";
-          dimBadge.textContent = `${photo.width}×${photo.height}`;
-          imgWrap.appendChild(dimBadge);
-        }
-
-        const actions = document.createElement('div');
-        actions.className = "p-2.5 flex items-center gap-2";
-
-        const saveBtn = document.createElement('button');
-        saveBtn.type = "button";
-        saveBtn.className = "flex-1 py-2 px-3 rounded-lg bg-xblue hover:bg-xbluehover text-white text-xs font-semibold transition flex items-center justify-center space-x-1.5";
-        const dlIcon = document.createElement('i');
-        dlIcon.className = "fa-solid fa-download text-[11px]";
-        dlIcon.setAttribute('aria-hidden', 'true');
-        const dlText = document.createElement('span');
-        dlText.textContent = "Save Full-Res";
-        saveBtn.append(dlIcon, dlText);
-        saveBtn.onclick = () => downloadSinglePhoto(photo, idx, saveBtn);
-
-        const copyBtn = document.createElement('button');
-        copyBtn.type = "button";
-        copyBtn.title = "Copy full-resolution image URL";
-        copyBtn.setAttribute('aria-label', `Copy photo ${idx + 1} URL`);
-        copyBtn.className = "p-2 rounded-lg bg-white dark:bg-xcard border border-gray-200 dark:border-xborder hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition";
-        const cpIcon = document.createElement('i');
-        cpIcon.className = "fa-regular fa-copy text-xs";
-        cpIcon.setAttribute('aria-hidden', 'true');
-        copyBtn.appendChild(cpIcon);
-        copyBtn.onclick = async () => {
-          const ok = await copyToClipboard(photo.fullUrl || photo.previewUrl);
-          showToast(ok ? "Full-res photo URL copied!" : "Copy failed — select and copy manually", !ok);
-        };
-
-        actions.append(saveBtn, copyBtn);
-        card.append(imgWrap, actions);
-        grid.appendChild(card);
-      });
-    }
-
-    async function downloadSinglePhoto(photo, idx, btnEl) {
+    async function downloadSinglePhoto(photo, idx, btnEl, ownerPost = null) {
       const targetUrl = isSafeHttpsUrl(photo.fullUrl) ? photo.fullUrl : photo.previewUrl;
       if (!isSafeHttpsUrl(targetUrl)) return false;
 
+      const owner = ownerPost || currentTweetData;
       if (btnEl) btnEl.disabled = true;
       try {
         let res = await fetch(targetUrl, MEDIA_FETCH_OPTIONS);
@@ -3386,10 +4717,10 @@
         else if (ct.includes('webp') || /[?&]format=webp/i.test(targetUrl)) ext = 'webp';
 
         const filename = buildMediaFilename({
-          handle: currentTweetData?.authorHandle || 'user',
-          id: currentTweetData?.id || String(Date.now()),
+          handle: owner?.authorHandle || 'user',
+          id: owner?.id || String(Date.now()),
           index: idx,
-          totalCount: currentTweetData?.photos?.length || 1,
+          totalCount: owner?.photos?.length || 1,
           resLabel: photo.width && photo.height ? `${photo.width}x${photo.height}` : 'orig',
           ext
         });
@@ -3414,21 +4745,26 @@
       }
     }
 
-    async function downloadAllPhotos() {
-      const photos = currentTweetData?.photos || [];
+    async function downloadAllPhotos(ownerPost = null, btnEl = null) {
+      const owner = ownerPost || currentTweetData;
+      const photos = owner?.photos || [];
       if (!photos.length) return;
 
-      const btn = document.getElementById('saveAllPhotosBtn');
-      btn.disabled = true;
-      btn.classList.add('opacity-70');
+      const btn = btnEl || document.getElementById('saveAllPhotosBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-70');
+      }
       try {
         for (let i = 0; i < photos.length; i++) {
           showToast(`Saving photo ${i + 1} of ${photos.length}...`);
-          await downloadSinglePhoto(photos[i], i, null);
+          await downloadSinglePhoto(photos[i], i, null, owner);
         }
       } finally {
-        btn.disabled = false;
-        btn.classList.remove('opacity-70');
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('opacity-70');
+        }
       }
     }
 
@@ -3446,7 +4782,7 @@
     function getCanonicalTweetUrl() {
       if (!currentTweetData?.id) return '';
       const safeHandle = sanitizeFilenamePart(currentTweetData.authorHandle, 'i');
-      const safeId = String(currentTweetData.id).replace(/\D/g, '');
+      const safeId = String(currentTweetData.focalTweetId || currentTweetData.id).replace(/\D/g, '');
       return safeId ? `https://x.com/${safeHandle}/status/${safeId}` : '';
     }
 
@@ -3471,26 +4807,33 @@
     }
 
     async function copyTweetCaption() {
-      if (!currentTweetData?.text) return;
-      const ok = await copyToClipboard(currentTweetData.text);
-      showToast(ok ? "Post caption copied!" : "Copy failed — select and copy manually", !ok);
+      const textToCopy = formatThreadAsPlainText(currentTweetData);
+      if (!textToCopy) return;
+      const ok = await copyToClipboard(textToCopy);
+      const isThread = Boolean(currentTweetData?.isThread);
+      showToast(
+        ok ? (isThread ? "Full thread copied!" : "Post text copied!") : "Copy failed — select and copy manually",
+        !ok
+      );
     }
 
     async function copyHlsUrl() {
-      const activeVid = currentTweetData?.videos?.[activeVideoIndex];
+      const owner = getActiveMediaOwner();
+      const activeVid = owner?.videos?.[activeVideoIndex];
       if (!activeVid?.hlsUrl) return;
       const ok = await copyToClipboard(activeVid.hlsUrl);
       showToast(ok ? "HLS .m3u8 stream URL copied!" : "Copy failed — select and copy manually", !ok);
     }
 
     async function copyFfmpegCommand() {
-      const activeVid = currentTweetData?.videos?.[activeVideoIndex];
+      const owner = getActiveMediaOwner();
+      const activeVid = owner?.videos?.[activeVideoIndex];
       if (!activeVid?.hlsUrl) return;
       const filename = buildMediaFilename({
-        handle: currentTweetData.authorHandle,
-        id: currentTweetData.id,
+        handle: owner.authorHandle,
+        id: owner.id,
         index: activeVideoIndex,
-        totalCount: currentTweetData.videos.length,
+        totalCount: owner.videos.length,
         resLabel: 'hls',
         ext: 'mp4'
       });
@@ -3500,9 +4843,10 @@
     }
 
     async function copyYtdlpCommand() {
-      if (!currentTweetData?.id) return;
-      const safeHandle = sanitizeFilenamePart(currentTweetData.authorHandle, 'i');
-      const tweetUrl = `https://x.com/${safeHandle}/status/${currentTweetData.id}`;
+      const owner = getActiveMediaOwner();
+      if (!owner?.id) return;
+      const safeHandle = sanitizeFilenamePart(owner.authorHandle, 'i');
+      const tweetUrl = `https://x.com/${safeHandle}/status/${owner.id}`;
       const cmd = `yt-dlp "${tweetUrl}"`;
       const ok = await copyToClipboard(cmd);
       showToast(ok ? "yt-dlp command copied!" : "Copy failed — select and copy manually", !ok);
@@ -3788,7 +5132,8 @@
     function updateGifExportAvailability() {
       const gifExportContainer = document.getElementById('gifExportContainer');
       const gifBtnLabel = document.getElementById('exportGifBtnLabel');
-      const activeVid = currentTweetData?.videos?.[activeVideoIndex];
+      const owner = getActiveMediaOwner();
+      const activeVid = owner?.videos?.[activeVideoIndex];
       if (!gifExportContainer || !activeVid || activeVid.isHlsOnly || !activeVid.resolutions?.length) {
         if (gifExportContainer) gifExportContainer.classList.add('hidden');
         return;
@@ -4457,7 +5802,8 @@
     }
 
     async function exportTrimmedVideo() {
-      const activeVid = currentTweetData?.videos?.[activeVideoIndex];
+      const owner = getActiveMediaOwner();
+      const activeVid = owner?.videos?.[activeVideoIndex];
       if (!activeVid || activeVid.isHlsOnly || !activeVid.resolutions?.length) {
         showToast("No MP4 source available to trim", true);
         return;
@@ -4533,10 +5879,10 @@
         if (lossless && lossless.blob && lossless.trimmedBytes > 0) {
           const trimTag = `${highestRes.width}x${highestRes.height}_trim_${formatTrimFilenameSec(lossless.actualStartSec)}-${formatTrimFilenameSec(lossless.actualEndSec)}`;
           const filename = buildMediaFilename({
-            handle: currentTweetData.authorHandle,
-            id: currentTweetData.id,
+            handle: owner.authorHandle,
+            id: owner.id,
             index: activeVideoIndex,
-            totalCount: currentTweetData.videos.length,
+            totalCount: owner.videos.length,
             resLabel: trimTag,
             ext: 'mp4'
           });
@@ -4714,10 +6060,10 @@
         const outBlob = new Blob(chunks, { type: 'application/octet-stream' });
         const trimTag = `${highestRes.width}x${highestRes.height}_trim_${formatTrimFilenameSec(startSec)}-${formatTrimFilenameSec(endSec)}`;
         const filename = buildMediaFilename({
-          handle: currentTweetData.authorHandle,
-          id: currentTweetData.id,
+          handle: owner.authorHandle,
+          id: owner.id,
           index: activeVideoIndex,
-          totalCount: currentTweetData.videos.length,
+          totalCount: owner.videos.length,
           resLabel: trimTag,
           ext
         });
@@ -4980,7 +6326,8 @@
     }
 
     async function exportVideoAsGif() {
-      const activeVid = currentTweetData?.videos?.[activeVideoIndex];
+      const owner = getActiveMediaOwner();
+      const activeVid = owner?.videos?.[activeVideoIndex];
       if (!activeVid || activeVid.isHlsOnly || !activeVid.resolutions?.length) {
         showToast("No MP4 source available for GIF export", true);
         return;
@@ -5108,10 +6455,10 @@
           ? `${targetW}x${targetH}_trim_${formatTrimFilenameSec(clipStart)}-${formatTrimFilenameSec(clipStart + duration)}`
           : `${targetW}x${targetH}`;
         const filename = buildMediaFilename({
-          handle: currentTweetData.authorHandle,
-          id: currentTweetData.id,
+          handle: owner.authorHandle,
+          id: owner.id,
           index: activeVideoIndex,
-          totalCount: currentTweetData.videos.length,
+          totalCount: owner.videos.length,
           resLabel: gifResLabel,
           ext: 'gif'
         });
@@ -5152,8 +6499,59 @@
     }
 
     /* =========================================================================
-     * LOCAL STORAGE HISTORY (v3, 25 ITEMS, MIGRATION, SEARCH, THUMBNAILS)
+     * LOCAL STORAGE HISTORY (v3, 25 ITEMS, MIGRATION, THREADS, SEARCH, THUMBNAILS)
      * ========================================================================= */
+    function hydrateHistoryItem(item) {
+      if (!item || typeof item !== 'object') return null;
+      const videos = Array.isArray(item.videos) ? item.videos : [];
+      const photos = Array.isArray(item.photos) ? item.photos : [];
+      const mediaKind = item.mediaKind || computeMediaKind(videos, photos);
+
+      if (Array.isArray(item.posts) && item.posts.length > 0) {
+        return {
+          ...item,
+          videos,
+          photos,
+          mediaKind,
+          focalTweetId: item.focalTweetId || item.id,
+          isThread: Boolean(item.isThread && item.posts.filter(p => p && !p.isTombstone).length > 1)
+        };
+      }
+
+      const singlePost = {
+        id: String(item.id || ''),
+        isTombstone: false,
+        tombstoneText: '',
+        authorName: item.authorName || item.authorHandle || 'X User',
+        authorHandle: item.authorHandle || 'user',
+        avatar: item.avatar || DEFAULT_AVATAR_URL,
+        text: item.text || '',
+        rawText: item.rawText || null,
+        createdAt: item.createdAt || '',
+        createdTimestamp: Number(item.createdTimestamp) || 0,
+        replyingTo: item.replyingTo || null,
+        metrics: item.metrics || null,
+        poll: item.poll || null,
+        article: item.article || null,
+        communityNote: item.communityNote || null,
+        quote: item.quote || null,
+        isQuoted: Boolean(item.isQuoted),
+        mediaKind,
+        videos,
+        photos
+      };
+
+      return {
+        ...singlePost,
+        focalTweetId: singlePost.id,
+        posts: [singlePost],
+        isThread: false,
+        threadSource: item.threadSource || 'history',
+        threadUnavailable: false,
+        timestamp: item.timestamp || Date.now()
+      };
+    }
+
     function migrateLegacyHistory() {
       try {
         if (safeStorageGet(STORAGE_KEY_HISTORY)) return;
@@ -5163,7 +6561,7 @@
         if (Array.isArray(legacyParsed) && legacyParsed.length > 0) {
           const migrated = legacyParsed.slice(0, MAX_HISTORY_ITEMS).map(item => ({
             ...item,
-            mediaKind: item.mediaKind || ((item.videos?.length || 0) > 0 ? 'video' : 'photos'),
+            mediaKind: item.mediaKind || computeMediaKind(item.videos, item.photos),
             photos: Array.isArray(item.photos) ? item.photos : []
           }));
           safeStorageSet(STORAGE_KEY_HISTORY, JSON.stringify(migrated));
@@ -5189,12 +6587,24 @@
         let list = getHistory().filter(item => item && item.id !== tweetData.id);
         list.unshift({
           id: tweetData.id,
+          focalTweetId: tweetData.focalTweetId || tweetData.id,
           authorName: tweetData.authorName,
           authorHandle: tweetData.authorHandle,
           avatar: tweetData.avatar,
           text: tweetData.text,
+          rawText: tweetData.rawText || null,
+          createdAt: tweetData.createdAt || '',
+          createdTimestamp: tweetData.createdTimestamp || 0,
+          replyingTo: tweetData.replyingTo || null,
+          metrics: tweetData.metrics || null,
+          poll: tweetData.poll || null,
+          article: tweetData.article || null,
+          communityNote: tweetData.communityNote || null,
+          quote: tweetData.quote || null,
           isQuoted: Boolean(tweetData.isQuoted),
-          mediaKind: tweetData.mediaKind || ((tweetData.videos?.length || 0) > 0 ? 'video' : 'photos'),
+          isThread: Boolean(tweetData.isThread),
+          posts: Array.isArray(tweetData.posts) ? tweetData.posts : undefined,
+          mediaKind: tweetData.mediaKind || computeMediaKind(tweetData.videos, tweetData.photos),
           videos: tweetData.videos || [],
           photos: tweetData.photos || [],
           timestamp: Date.now()
@@ -5207,13 +6617,30 @@
       }
     }
 
-    function persistHistoryExactSizes(tweetId, videos) {
-      if (!tweetId || !Array.isArray(videos)) return;
+    function persistHistoryExactSizes(rootTweetId, mediaOwnerId, videos) {
+      // Backwards-compatible signature: persistHistoryExactSizes(tweetId, videos)
+      if (Array.isArray(mediaOwnerId) && videos === undefined) {
+        videos = mediaOwnerId;
+        mediaOwnerId = rootTweetId;
+      }
+      if (!rootTweetId || !Array.isArray(videos)) return;
       try {
         const list = getHistory();
-        const idx = list.findIndex(item => item && item.id === tweetId);
+        const idx = list.findIndex(item => item && item.id === rootTweetId);
         if (idx === -1) return;
-        list[idx].videos = videos;
+        const entry = list[idx];
+        if (entry.id === mediaOwnerId) {
+          entry.videos = videos;
+        }
+        if (Array.isArray(entry.posts)) {
+          entry.posts.forEach(p => {
+            if (!p) return;
+            if (p.id === mediaOwnerId) p.videos = videos;
+            if (p.quote && p.quote.id === mediaOwnerId) p.quote.videos = videos;
+          });
+        } else if (entry.quote && entry.quote.id === mediaOwnerId) {
+          entry.quote.videos = videos;
+        }
         safeStorageSet(STORAGE_KEY_HISTORY, JSON.stringify(list));
       } catch {
         // Ignore storage errors
@@ -5251,12 +6678,24 @@
 
       const query = (searchInput.value || '').trim().toLowerCase();
       const filtered = query
-        ? list.filter(item =>
-            (item.authorHandle || '').toLowerCase().includes(query) ||
-            (item.authorName || '').toLowerCase().includes(query) ||
-            (item.text || '').toLowerCase().includes(query) ||
-            String(item.id || '').includes(query)
-          )
+        ? list.filter(item => {
+            if (
+              (item.authorHandle || '').toLowerCase().includes(query) ||
+              (item.authorName || '').toLowerCase().includes(query) ||
+              (item.text || '').toLowerCase().includes(query) ||
+              (item.article?.title || '').toLowerCase().includes(query) ||
+              String(item.id || '').includes(query)
+            ) {
+              return true;
+            }
+            if (Array.isArray(item.posts)) {
+              return item.posts.some(p => p && (
+                (p.text || '').toLowerCase().includes(query) ||
+                (p.authorHandle || '').toLowerCase().includes(query)
+              ));
+            }
+            return false;
+          })
         : list;
 
       container.textContent = '';
@@ -5274,7 +6713,7 @@
         const cardWrapper = document.createElement('div');
         cardWrapper.className = "flex items-center justify-between gap-1.5 p-2 rounded-xl bg-gray-50 dark:bg-xdark border border-gray-200/80 dark:border-xborder hover:border-xblue dark:hover:border-xblue transition group";
 
-        // Main semantic button to re-open a saved extraction
+        // Main semantic button to re-open a saved post or thread
         const openBtn = document.createElement('button');
         openBtn.type = "button";
         openBtn.className = "flex-1 flex items-center justify-between min-w-0 text-left rounded-lg p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-xblue gap-2";
@@ -5286,10 +6725,11 @@
           }
           abortSizeProbes();
           stopInlineVideo();
-          currentTweetData = item;
+          currentTweetData = hydrateHistoryItem(item);
+          activeMediaOwner = null;
           activeVideoIndex = 0;
           const handlePart = sanitizeFilenamePart(item.authorHandle, 'i');
-          const linkStr = `https://x.com/${handlePart}/status/${item.id}`;
+          const linkStr = `https://x.com/${handlePart}/status/${item.focalTweetId || item.id}`;
           document.getElementById('urlInput').value = linkStr;
           handleUrlInputChange(linkStr);
           document.getElementById('inputSection').classList.add('hidden');
@@ -5306,7 +6746,11 @@
         const thumbBox = document.createElement('div');
         thumbBox.className = "relative w-10 h-10 rounded-lg overflow-hidden bg-gray-200 dark:bg-gray-700 shrink-0";
 
-        const mediaThumb = item.videos?.[0]?.thumb || item.photos?.[0]?.previewUrl || item.avatar;
+        const allPosts = Array.isArray(item.posts) && item.posts.length > 0 ? item.posts : [item];
+        const firstVidThumb = allPosts.find(p => p?.videos?.[0]?.thumb)?.videos?.[0]?.thumb || item.quote?.videos?.[0]?.thumb;
+        const firstPhotoThumb = allPosts.find(p => p?.photos?.[0]?.previewUrl)?.photos?.[0]?.previewUrl || item.quote?.photos?.[0]?.previewUrl;
+        const mediaThumb = firstVidThumb || firstPhotoThumb || item.avatar;
+
         const img = document.createElement('img');
         img.src = isSafeHttpsUrl(mediaThumb) ? mediaThumb : DEFAULT_AVATAR_URL;
         img.alt = "";
@@ -5316,9 +6760,16 @@
         };
         thumbBox.appendChild(img);
 
+        const realPosts = allPosts.filter(p => p && !p.isTombstone);
+        const isThreadItem = Boolean(item.isThread && realPosts.length > 1);
+
         // Mini type overlay badge
         let miniType = '';
-        if (item.mediaKind === 'photos' || ((item.videos?.length || 0) === 0 && (item.photos?.length || 0) > 0)) {
+        if (isThreadItem) {
+          miniType = `${realPosts.length}T`;
+        } else if (item.article) {
+          miniType = 'ART';
+        } else if (item.mediaKind === 'photos' || ((item.videos?.length || 0) === 0 && (item.photos?.length || 0) > 0)) {
           miniType = item.photos.length > 1 ? `${item.photos.length}P` : 'IMG';
         } else if (item.videos?.[0]?.isHlsOnly) {
           miniType = 'HLS';
@@ -5326,6 +6777,8 @@
           miniType = 'GIF';
         } else if ((item.videos?.length || 0) > 1) {
           miniType = `${item.videos.length}×`;
+        } else if ((item.videos?.length || 0) === 0 && (item.photos?.length || 0) === 0 && !item.quote?.videos?.length && !item.quote?.photos?.length) {
+          miniType = 'TXT';
         }
         if (miniType) {
           const typeTag = document.createElement('span');
@@ -5355,19 +6808,28 @@
 
         const snippetEl = document.createElement('p');
         snippetEl.className = "text-[11px] text-gray-500 dark:text-gray-400 truncate";
-        snippetEl.textContent = item.text || 'Media Post';
+        snippetEl.textContent = item.text || item.article?.title || 'Post on X';
 
         textWrap.append(topRow, snippetEl);
         infoGroup.append(thumbBox, textWrap);
 
-        let resLabel = 'MP4';
-        if (item.mediaKind === 'photos' || ((item.videos?.length || 0) === 0 && (item.photos?.length || 0) > 0)) {
+        let resLabel = 'Text';
+        if (isThreadItem) {
+          resLabel = `Thread (${realPosts.length})`;
+        } else if (item.article) {
+          resLabel = 'Article';
+        } else if (item.mediaKind === 'photos' || ((item.videos?.length || 0) === 0 && (item.photos?.length || 0) > 0)) {
           resLabel = `${item.photos.length} Photo${item.photos.length === 1 ? '' : 's'}`;
         } else if (item.videos?.[0]?.isHlsOnly) {
           resLabel = 'HLS';
-        } else {
-          const bestRes = item.videos?.[0]?.resolutions?.slice(-1)[0];
-          if (bestRes) resLabel = `${bestRes.width}×${bestRes.height}`;
+        } else if (item.videos?.length > 0) {
+          const bestRes = item.videos[0].resolutions?.slice(-1)[0];
+          resLabel = bestRes ? `${bestRes.width}×${bestRes.height}` : 'MP4';
+        } else if (item.quote?.videos?.length > 0) {
+          const bestRes = item.quote.videos[0].resolutions?.slice(-1)[0];
+          resLabel = bestRes ? `${bestRes.width}×${bestRes.height}` : 'Quoted';
+        } else if (item.quote?.photos?.length > 0) {
+          resLabel = `${item.quote.photos.length} Photo${item.quote.photos.length === 1 ? '' : 's'}`;
         }
 
         const resBadge = document.createElement('span');
@@ -5399,7 +6861,7 @@
     function clearHistory() {
       safeStorageRemove(STORAGE_KEY_HISTORY);
       renderHistory();
-      showToast("Download history cleared");
+      showToast("History cleared");
     }
 
     /* =========================================================================
@@ -5409,12 +6871,12 @@
       const presets = {
         network: {
           title: "Connection Failed",
-          message: "Could not reach media extraction servers (timeout or offline). Check your connection and tap Retry.",
+          message: "Could not reach post lookup servers (timeout or offline). Check your connection and tap Retry.",
           icon: "fa-solid fa-wifi text-xl"
         },
         rate_limit: {
           title: "API Rate Limited",
-          message: "Media extraction endpoints are temporarily rate-limiting requests. Wait a few seconds and tap Retry.",
+          message: "Post lookup endpoints are temporarily rate-limiting requests. Wait a few seconds and tap Retry.",
           icon: "fa-solid fa-clock text-xl"
         },
         private_or_age: {
@@ -5426,11 +6888,6 @@
           title: "Post Not Found or Deleted",
           message: "This post may have been deleted, suspended, or the Tweet ID may be incorrect.",
           icon: "fa-solid fa-circle-xmark text-xl"
-        },
-        no_media: {
-          title: "No Media Found",
-          message: "This post appears to be text-only—no playable videos, GIFs, or photos were attached (including any quoted post).",
-          icon: "fa-solid fa-photo-film text-xl"
         },
         tco: {
           title: "Shortened t.co Link Detected",
@@ -5456,6 +6913,8 @@
       abortAllDownloads();
       cancelGifExport();
       stopInlineVideo();
+      parkVideoWorkspace();
+      activeMediaOwner = null;
       setMobileMenuOpen(false);
       document.getElementById('resultSection').classList.add('hidden');
       document.getElementById('errorSection').classList.add('hidden');

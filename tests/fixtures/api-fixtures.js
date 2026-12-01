@@ -321,6 +321,352 @@ function vxVideoFallback(id = '1890000000000000009') {
   };
 }
 
+function fxV2TextOnly(id = '1990000000000000001') {
+  const rawStr = 'First paragraph with a link https://t.co/abc123 and @mention\n\nSecond paragraph with #XViewer and bold text.';
+  const urlStart = rawStr.indexOf('https://t.co/abc123');
+  const mentionStart = rawStr.indexOf('@mention');
+  const tagStart = rawStr.indexOf('#XViewer');
+  const boldStart = rawStr.indexOf('bold text');
+  return {
+    code: 200,
+    status: {
+      id,
+      url: `https://x.com/writer/status/${id}`,
+      text: rawStr,
+      raw_text: {
+        text: rawStr,
+        display_text_range: [0, rawStr.length],
+        facets: [
+          {
+            type: 'url',
+            indices: [urlStart, urlStart + 'https://t.co/abc123'.length],
+            original: 'https://t.co/abc123',
+            replacement: 'https://example.com/guide',
+            display: 'example.com/guide',
+          },
+          {
+            type: 'mention',
+            indices: [mentionStart, mentionStart + '@mention'.length],
+          },
+          {
+            type: 'hashtag',
+            indices: [tagStart, tagStart + '#XViewer'.length],
+          },
+          {
+            type: 'bold',
+            indices: [boldStart, boldStart + 'bold text'.length],
+          },
+        ],
+      },
+      created_at: 'Mon Nov 02 15:30:00 +0000 2026',
+      created_timestamp: 1793633400,
+      likes: 12450,
+      reposts: 2300,
+      replies: 418,
+      views: 185000,
+      bookmarks: 950,
+      author: {
+        name: 'Thread Writer',
+        screen_name: 'writer',
+        avatar_url: AVATAR_URL,
+      },
+      media: {},
+    },
+    thread: null,
+    author: {
+      name: 'Thread Writer',
+      screen_name: 'writer',
+      avatar_url: AVATAR_URL,
+    },
+  };
+}
+
+function fxV2ThreadFromRoot(
+  id1 = '1990000000000000011',
+  id2 = '1990000000000000012',
+  id3 = '1990000000000000013'
+) {
+  const author = {
+    name: 'Chain Author',
+    screen_name: 'chainauthor',
+    avatar_url: AVATAR_URL,
+  };
+  const post1 = {
+    id: id1,
+    text: '1/ Starting a full breakdown thread from the very top tweet!',
+    created_timestamp: 1793630000,
+    likes: 5400,
+    reposts: 890,
+    replies: 120,
+    views: 92000,
+    author,
+    media: {},
+  };
+  const post2 = {
+    id: id2,
+    text: '2/ Here is the diagram photo attached to the second post in the chain.',
+    created_timestamp: 1793630060,
+    likes: 1800,
+    reposts: 240,
+    replies: 35,
+    author,
+    media: {
+      photos: [
+        {
+          url: `https://pbs.twimg.com/media/${id2}_diagram.jpg?name=medium`,
+          width: 1400,
+          height: 900,
+          altText: 'Architecture diagram',
+        },
+      ],
+    },
+  };
+  const post3 = {
+    id: id3,
+    text: '3/ And finally a short demo video clip wrapping up the thread.',
+    created_timestamp: 1793630120,
+    likes: 3100,
+    reposts: 410,
+    replies: 64,
+    author,
+    media: {
+      videos: [
+        {
+          type: 'video',
+          width: 1280,
+          height: 720,
+          duration: 12,
+          thumbnail_url: THUMB_URL,
+          url: `https://video.twimg.com/ext_tw_video/${id3}/pu/vid/avc1/1280x720/demo.mp4`,
+          formats: [
+            {
+              container: 'mp4',
+              codec: 'h264',
+              width: 640,
+              height: 360,
+              bitrate: 632000,
+              size: 1024000,
+              url: `https://video.twimg.com/ext_tw_video/${id3}/pu/vid/avc1/640x360/demo_low.mp4`,
+            },
+            {
+              container: 'mp4',
+              codec: 'h264',
+              width: 1280,
+              height: 720,
+              bitrate: 2176000,
+              size: 3145728,
+              url: `https://video.twimg.com/ext_tw_video/${id3}/pu/vid/avc1/1280x720/demo.mp4`,
+            },
+          ],
+        },
+      ],
+    },
+  };
+  return {
+    code: 200,
+    status: post1,
+    thread: [post1, post2, post3],
+    author,
+  };
+}
+
+function fxV2ThreadMultiVideo(
+  id1 = '1990000000000000021',
+  id2 = '1990000000000000022'
+) {
+  const author = {
+    name: 'Clip Threader',
+    screen_name: 'clipthreader',
+    avatar_url: AVATAR_URL,
+  };
+  const post1 = {
+    id: id1,
+    text: 'Part 1: First video clip in this chain',
+    created_timestamp: 1793631000,
+    author,
+    media: {
+      videos: [
+        {
+          type: 'video',
+          width: 720,
+          height: 1280,
+          duration: 14,
+          thumbnail_url: THUMB_URL,
+          formats: [
+            {
+              container: 'mp4',
+              width: 720,
+              height: 1280,
+              bitrate: 2176000,
+              url: `https://video.twimg.com/ext_tw_video/${id1}/pu/vid/avc1/720x1280/part1.mp4`,
+            },
+          ],
+        },
+      ],
+    },
+  };
+  const post2 = {
+    id: id2,
+    text: 'Part 2: Second video clip in this chain',
+    created_timestamp: 1793631060,
+    author,
+    media: {
+      videos: [
+        {
+          type: 'video',
+          width: 1920,
+          height: 1080,
+          duration: 8,
+          thumbnail_url: THUMB_URL,
+          formats: [
+            {
+              container: 'mp4',
+              width: 1920,
+              height: 1080,
+              bitrate: 5000000,
+              url: `https://video.twimg.com/ext_tw_video/${id2}/pu/vid/avc1/1920x1080/part2.mp4`,
+            },
+          ],
+        },
+      ],
+    },
+  };
+  return {
+    code: 200,
+    status: post1,
+    thread: [post1, post2],
+    author,
+  };
+}
+
+function fxV2ThreadWithTombstone(
+  id1 = '1990000000000000031',
+  id3 = '1990000000000000033'
+) {
+  const author = {
+    name: 'Archive User',
+    screen_name: 'archiveuser',
+    avatar_url: AVATAR_URL,
+  };
+  const post1 = {
+    id: id1,
+    text: 'Opening post before a deleted reply',
+    author,
+    media: {},
+  };
+  const tomb = {
+    type: 'tombstone',
+    id: '1990000000000000032',
+    text: 'This post was deleted by the author.',
+  };
+  const post3 = {
+    id: id3,
+    text: 'Closing post after the gap',
+    author,
+    media: {},
+  };
+  return {
+    code: 200,
+    status: post3,
+    thread: [post1, tomb, post3],
+    author,
+  };
+}
+
+function fxV2MixedMedia(id = '1990000000000000040') {
+  const status = {
+    id,
+    text: 'Mixed post with both a video and a photo attached!',
+    created_timestamp: 1793634000,
+    author: {
+      name: 'Mixed Creator',
+      screen_name: 'mixedcreator',
+      avatar_url: AVATAR_URL,
+    },
+    media: {
+      videos: [
+        {
+          type: 'video',
+          width: 1280,
+          height: 720,
+          duration: 9,
+          thumbnail_url: THUMB_URL,
+          formats: [
+            {
+              container: 'mp4',
+              width: 1280,
+              height: 720,
+              bitrate: 2000000,
+              url: `https://video.twimg.com/ext_tw_video/${id}/pu/vid/avc1/1280x720/mixed.mp4`,
+            },
+          ],
+        },
+      ],
+      photos: [
+        {
+          url: `https://pbs.twimg.com/media/${id}_still.jpg?name=medium`,
+          width: 1000,
+          height: 750,
+          altText: 'Behind the scenes still',
+        },
+      ],
+    },
+  };
+  return {
+    code: 200,
+    status,
+    thread: [status],
+    author: status.author,
+  };
+}
+
+function fxV2PollAndArticle(id = '1990000000000000050') {
+  const status = {
+    id,
+    text: 'Long-form note plus poll and community context',
+    created_timestamp: 1793635000,
+    replying_to: {
+      screen_name: 'parentuser',
+      status: '1990000000000000049',
+    },
+    author: {
+      name: 'Editorial Author',
+      screen_name: 'editorial',
+      avatar_url: AVATAR_URL,
+    },
+    poll: {
+      choices: [
+        { label: 'Option Alpha', count: 720, percentage: 72 },
+        { label: 'Option Beta', count: 280, percentage: 28 },
+      ],
+      total_votes: 1000,
+      ends_at: '2026-11-05T00:00:00Z',
+      time_left_en: 'Final results',
+    },
+    article: {
+      title: 'Deep Dive into Client-Side Media PWAs',
+      preview_text: 'How offline PWAs parse media cleanly.',
+      content: {
+        blocks: [
+          { type: 'header-two', text: 'Key Takeaways' },
+          { type: 'unstyled', text: 'Zero backend servers keep latency low and privacy high.' },
+        ],
+      },
+    },
+    community_note: {
+      text: 'Verified against the public FxEmbed v2 OpenAPI specification.',
+      facets: [],
+    },
+    media: {},
+  };
+  return {
+    code: 200,
+    status,
+    thread: [status],
+    author: status.author,
+  };
+}
+
 module.exports = {
   AVATAR_URL,
   THUMB_URL,
@@ -333,4 +679,10 @@ module.exports = {
   fxPhotoGallery,
   fxTextOnly,
   vxVideoFallback,
+  fxV2TextOnly,
+  fxV2ThreadFromRoot,
+  fxV2ThreadMultiVideo,
+  fxV2ThreadWithTombstone,
+  fxV2MixedMedia,
+  fxV2PollAndArticle,
 };

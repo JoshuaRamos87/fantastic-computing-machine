@@ -1,5 +1,5 @@
 const { test, expect, setupMockNetwork, gotoApp } = require('./helpers/test-utils');
-const { fxMultiVideo, fxPhotoGallery } = require('./fixtures/api-fixtures');
+const { fxMultiVideo, fxPhotoGallery, fxV2TextOnly, fxV2ThreadFromRoot } = require('./fixtures/api-fixtures');
 
 test.describe('Mobile viewport resilience', () => {
   test('toggles mobile navigation drawer, opens modals, and closes on Escape', async ({ appPage }) => {
@@ -33,14 +33,19 @@ test.describe('Mobile viewport resilience', () => {
     await expect(appPage.locator('#settingsModal')).toBeHidden();
   });
 
-  test('renders multi-video and photo results with zero horizontal overflow on mobile', async ({ appPage }) => {
+  test('renders multi-video, photo, text-only, and thread results with zero horizontal overflow on mobile', async ({ appPage }) => {
     const videoId = '1890000000000000003';
     const photoId = '1890000000000000007';
+    const textId = '1990000000000000001';
+    const threadId = '1990000000000000011';
 
     await setupMockNetwork(appPage, {
       fxHandler: (route) => {
         const url = route.request().url();
-        const payload = url.includes(photoId) ? fxPhotoGallery(photoId) : fxMultiVideo(videoId);
+        let payload = fxMultiVideo(videoId);
+        if (url.includes(photoId)) payload = fxPhotoGallery(photoId);
+        else if (url.includes(textId)) payload = fxV2TextOnly(textId);
+        else if (url.includes(threadId)) payload = fxV2ThreadFromRoot(threadId);
         return route.fulfill({
           status: 200,
           contentType: 'application/json',
@@ -74,6 +79,21 @@ test.describe('Mobile viewport resilience', () => {
     await appPage.fill('#urlInput', photoId);
     await appPage.click('#fetchBtn');
     await expect(appPage.locator('#photoGalleryContainer')).toBeVisible();
+    await assertNoHorizontalOverflow();
+
+    // Text-only post view
+    await appPage.keyboard.press('Escape');
+    await appPage.fill('#urlInput', textId);
+    await appPage.click('#fetchBtn');
+    await expect(appPage.locator('#threadTimeline')).toContainText('First paragraph');
+    await assertNoHorizontalOverflow();
+
+    // Multi-post thread chain view (text + photo + video)
+    await appPage.keyboard.press('Escape');
+    await appPage.fill('#urlInput', threadId);
+    await appPage.click('#fetchBtn');
+    await expect(appPage.locator('#threadBadge')).toBeVisible();
+    await expect(appPage.locator('#threadTimeline article')).toHaveCount(3);
     await assertNoHorizontalOverflow();
   });
 });

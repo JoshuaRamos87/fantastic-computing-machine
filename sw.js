@@ -1,4 +1,4 @@
-const CACHE_NAME = 'x-downloader-pwa-v6';
+const CACHE_NAME = 'x-viewer-pwa-v7';
 const APP_SHELL_ASSETS = [
   './',
   './index.html',

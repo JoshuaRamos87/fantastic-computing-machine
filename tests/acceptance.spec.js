@@ -16,6 +16,12 @@ const {
   fxPhotoGallery,
   fxTextOnly,
   vxVideoFallback,
+  fxV2TextOnly,
+  fxV2ThreadFromRoot,
+  fxV2ThreadMultiVideo,
+  fxV2ThreadWithTombstone,
+  fxV2MixedMedia,
+  fxV2PollAndArticle,
 } = require('./fixtures/api-fixtures');
 
 test.describe('Input & URL validation', () => {
@@ -129,7 +135,7 @@ test.describe('Media extraction, failover & rendering', () => {
     await expect(appPage.locator('#directUrlInput')).toHaveValue(/vx_backup\.mp4/);
   });
 
-  test('extracts quoted tweet video and shows From Quoted Post badge', async ({ appPage }) => {
+  test('extracts quoted tweet video and shows outer post text alongside Quoted Post card', async ({ appPage }) => {
     const id = '1890000000000000005';
     await setupMockNetwork(appPage, {
       fxHandler: (route) =>
@@ -146,7 +152,13 @@ test.describe('Media extraction, failover & rendering', () => {
 
     await expect(appPage.locator('#resultSection')).toBeVisible();
     await expect(appPage.locator('#quotedBadge')).toBeVisible();
-    await expect(appPage.locator('#tweetAuthorHandle')).toHaveText('@origauthor');
+    await expect(appPage.locator('#tweetAuthorHandle')).toHaveText('@quoter');
+    await expect(appPage.locator('#threadTimeline')).toContainText('Look at this quoted clip!');
+    const quotedCard = appPage.locator('[data-quoted-post-id="1890000000000000099"]');
+    await expect(quotedCard).toBeVisible();
+    await expect(quotedCard).toContainText('@origauthor');
+    await expect(quotedCard).toContainText('Original quoted video caption');
+    await expect(quotedCard.locator('#directUrlInput')).toHaveValue(/quoted\.mp4/);
   });
 
   test('switches tabs in multi-video posts and updates active media UI', async ({ appPage }) => {
@@ -262,14 +274,31 @@ test.describe('Media extraction, failover & rendering', () => {
     await expect(appPage.locator('#errorSection')).toBeHidden();
   });
 
-  test('shows accurate error notice for text-only, 404, 403, and uses built-in sample fallback', async ({ appPage }) => {
-    const cases = [
+  test('renders text-only posts cleanly, shows accurate 404/403 notices, and uses built-in sample fallback', async ({ appPage }) => {
+    // Text-only post now displays cleanly instead of showing an error
+    const textId = '1890000000000000103';
+    await setupMockNetwork(appPage, {
+      fxHandler: (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(fxTextOnly(textId)),
+        }),
+    });
+    await gotoApp(appPage);
+    await appPage.fill('#urlInput', textId);
+    await appPage.click('#fetchBtn');
+    await expect(appPage.locator('#resultSection')).toBeVisible();
+    await expect(appPage.locator('#errorSection')).toBeHidden();
+    await expect(appPage.locator('#foundCountBadge')).toHaveText('Text Post');
+    await expect(appPage.locator('#threadTimeline')).toContainText('Just a plain text post with no attachments.');
+
+    const errorCases = [
       { id: '1890000000000000101', status: 404, body: { code: 404 }, title: 'Post Not Found or Deleted' },
       { id: '1890000000000000102', status: 403, body: { code: 403 }, title: 'Private or Age-Restricted Post' },
-      { id: '1890000000000000103', status: 200, body: fxTextOnly('1890000000000000103'), title: 'No Media Found' },
     ];
 
-    for (const c of cases) {
+    for (const c of errorCases) {
       await appPage.unrouteAll({ behavior: 'ignoreErrors' });
       await setupMockNetwork(appPage, {
         fxHandler: (route) =>
@@ -390,7 +419,7 @@ test.describe('Streamed downloads, cancellation & GIF export', () => {
     await gotoApp(appPage);
 
     // Customize filename template in Settings modal
-    await appPage.getByRole('button', { name: 'Downloader Settings' }).click();
+    await appPage.getByRole('button', { name: 'App Settings' }).click();
     await expect(appPage.locator('#settingsModal')).toBeVisible();
     await appPage.fill('#filenameTemplateInput', 'custom_{handle}_{id}_{res}');
     await expect(appPage.locator('#filenamePreviewText')).toHaveText('custom_elonmusk_2073996017884627428_1080x1920.mp4');
@@ -702,5 +731,268 @@ test.describe('Theme, modals & history persistence', () => {
     // Clear All removes history section
     await appPage.locator('#historySection button', { hasText: 'Clear All' }).click();
     await expect(appPage.locator('#historySection')).toBeHidden();
+  });
+});
+
+test.describe('Post text, threads & rich content viewing', () => {
+  test('renders full formatted text-only post with expanded links, mentions, hashtags, bold, metrics, and Copy Text', async ({ appPage }) => {
+    const id = '1990000000000000001';
+    await setupMockNetwork(appPage, {
+      fxHandler: (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(fxV2TextOnly(id)),
+        }),
+    });
+    await gotoApp(appPage);
+
+    await appPage.fill('#urlInput', `https://x.com/writer/status/${id}`);
+    await appPage.click('#fetchBtn');
+
+    await expect(appPage.locator('#resultSection')).toBeVisible();
+    await expect(appPage.locator('#foundCountBadge')).toHaveText('Text Post');
+    await expect(appPage.locator('#resultsLayoutGrid')).toBeHidden();
+
+    const postText = appPage.locator('[data-post-text="true"]').first();
+    await expect(postText).toContainText('First paragraph with a link');
+    await expect(postText).toContainText('Second paragraph with');
+    await expect(postText.locator('a[href="https://example.com/guide"]')).toHaveText('example.com/guide');
+    await expect(postText.locator('a[href="https://x.com/mention"]')).toHaveText('@mention');
+    await expect(postText.locator('a[href="https://x.com/hashtag/XViewer"]')).toHaveText('#XViewer');
+    await expect(postText.locator('strong')).toHaveText('bold text');
+
+    // Engagement stats rendered cleanly
+    await expect(appPage.locator('#threadTimeline')).toContainText('12.4K');
+    await expect(appPage.locator('#threadTimeline')).toContainText('185K');
+
+    // Copy Text copies full post text
+    await appPage.evaluate(() => {
+      window.__copied = '';
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async (t) => { window.__copied = t; } },
+      });
+    });
+    await expect(appPage.locator('#copyCaptionBtn')).toBeVisible();
+    await expect(appPage.locator('#copyCaptionLabel')).toHaveText('Copy Text');
+    await appPage.click('#copyCaptionBtn');
+    const copied = await appPage.evaluate(() => window.__copied);
+    expect(copied).toContain('First paragraph with a link');
+    expect(copied).toContain('Second paragraph');
+  });
+
+  test('unrolls a full tweet chain given only the top tweet and supports inline photo & video downloads plus Copy Thread', async ({ appPage }) => {
+    const id1 = '1990000000000000011';
+    const id2 = '1990000000000000012';
+    const id3 = '1990000000000000013';
+    const requestedUrls = [];
+
+    await setupMockNetwork(appPage, {
+      fxHandler: (route) => {
+        requestedUrls.push(route.request().url());
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(fxV2ThreadFromRoot(id1, id2, id3)),
+        });
+      },
+    });
+    await gotoApp(appPage);
+
+    await appPage.fill('#urlInput', `https://x.com/chainauthor/status/${id1}`);
+    await appPage.click('#fetchBtn');
+
+    await expect(appPage.locator('#resultSection')).toBeVisible();
+    expect(requestedUrls[0]).toContain(`/2/thread/${id1}`);
+
+    // Thread badge & Copy Thread label
+    await expect(appPage.locator('#threadBadge')).toBeVisible();
+    await expect(appPage.locator('#threadBadgeText')).toHaveText('Thread · 3 Posts');
+    await expect(appPage.locator('#foundCountBadge')).toHaveText('1 Video · 1 Photo');
+    await expect(appPage.locator('#copyCaptionLabel')).toHaveText('Copy Thread');
+
+    // All 3 posts rendered in chronological order
+    const posts = appPage.locator('#threadTimeline article');
+    await expect(posts).toHaveCount(3);
+    await expect(posts.nth(0)).toContainText('1/ Starting a full breakdown thread');
+    await expect(posts.nth(0)).toContainText('1/3');
+    await expect(posts.nth(1)).toContainText('2/ Here is the diagram photo');
+    await expect(posts.nth(1)).toContainText('2/3');
+    await expect(posts.nth(2)).toContainText('3/ And finally a short demo video');
+    await expect(posts.nth(2)).toContainText('3/3');
+
+    // Photo in post #2 is downloadable with post #2's ID in filename
+    const photoDlPromise = appPage.waitForEvent('download');
+    await posts.nth(1).getByRole('button', { name: 'Save Full-Res' }).click();
+    const photoDl = await photoDlPromise;
+    expect(photoDl.suggestedFilename()).toMatch(new RegExp(`chainauthor.*${id2}`));
+
+    // Video in post #3 is auto-expanded inline inside post #3 and downloadable with post #3's ID
+    await expect(posts.nth(2).locator('#directUrlInput')).toHaveValue(/1280x720\/demo\.mp4/);
+    await expect(posts.nth(2).locator('#downloadButtonsList > div')).toHaveCount(2);
+    const vidDlPromise = appPage.waitForEvent('download');
+    await posts.nth(2).locator('#downloadButtonsList > div').first().locator('button').first().click();
+    const vidDl = await vidDlPromise;
+    expect(vidDl.suggestedFilename()).toMatch(new RegExp(`chainauthor_${id3}_1280x720\\.mp4$`));
+
+    // Copy Thread copies all 3 posts formatted
+    await appPage.evaluate(() => {
+      window.__copied = '';
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async (t) => { window.__copied = t; } },
+      });
+    });
+    await appPage.click('#copyCaptionBtn');
+    const copiedThread = await appPage.evaluate(() => window.__copied);
+    expect(copiedThread).toContain('Thread (3 posts)');
+    expect(copiedThread).toContain('1/3:');
+    expect(copiedThread).toContain('2/3:');
+    expect(copiedThread).toContain('3/3:');
+  });
+
+  test('switches inline video workspace between multiple video tweets in a thread', async ({ appPage }) => {
+    const id1 = '1990000000000000021';
+    const id2 = '1990000000000000022';
+
+    await setupMockNetwork(appPage, {
+      fxHandler: (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(fxV2ThreadMultiVideo(id1, id2)),
+        }),
+    });
+    await gotoApp(appPage);
+
+    await appPage.fill('#urlInput', id1);
+    await appPage.click('#fetchBtn');
+
+    const post1 = appPage.locator(`article[data-post-id="${id1}"]`);
+    const post2 = appPage.locator(`article[data-post-id="${id2}"]`);
+
+    // Post #1 video workspace is auto-expanded; Post #2 shows collapsed video card
+    await expect(post1.locator('#directUrlInput')).toHaveValue(/part1\.mp4/);
+    await expect(post2.locator('[data-collapsed-video-for]')).toBeVisible();
+
+    // Clicking "Load Player & Downloads" in Post #2 docks the video workspace into Post #2
+    await post2.getByRole('button', { name: /Load Player & Downloads/i }).click();
+    await expect(post2.locator('#directUrlInput')).toHaveValue(/part2\.mp4/);
+    await expect(post1.locator('[data-collapsed-video-for]')).toBeVisible();
+  });
+
+  test('renders mixed photo+video posts, polls, X Articles, community notes, and thread tombstones cleanly', async ({ appPage }) => {
+    const mixedId = '1990000000000000040';
+    const richId = '1990000000000000050';
+    const tombId = '1990000000000000033';
+
+    await setupMockNetwork(appPage, {
+      fxHandler: (route) => {
+        const url = route.request().url();
+        let payload = fxV2MixedMedia(mixedId);
+        if (url.includes(richId)) payload = fxV2PollAndArticle(richId);
+        else if (url.includes(tombId)) payload = fxV2ThreadWithTombstone('1990000000000000031', tombId);
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(payload),
+        });
+      },
+    });
+    await gotoApp(appPage);
+
+    // 1. Mixed media post shows BOTH inline video workspace AND photo gallery
+    await appPage.fill('#urlInput', mixedId);
+    await appPage.click('#fetchBtn');
+    await expect(appPage.locator('#foundCountBadge')).toHaveText('1 Video · 1 Photo');
+    await expect(appPage.locator('#resultsLayoutGrid')).toBeVisible();
+    await expect(appPage.locator('#photoGalleryContainer')).toBeVisible();
+
+    // 2. Poll, X Article, Community Note, and Replying-to link
+    await appPage.keyboard.press('Escape');
+    await appPage.fill('#urlInput', richId);
+    await appPage.click('#fetchBtn');
+    await expect(appPage.locator('#threadTimeline')).toContainText('Deep Dive into Client-Side Media PWAs');
+    await expect(appPage.locator('#threadTimeline')).toContainText('Key Takeaways');
+    await expect(appPage.locator('#threadTimeline')).toContainText('Option Alpha');
+    await expect(appPage.locator('#threadTimeline')).toContainText('72%');
+    await expect(appPage.locator('#threadTimeline')).toContainText('Readers added context');
+    await expect(appPage.locator('#threadTimeline')).toContainText('Replying to');
+
+    // 3. Thread with mid-chain tombstone & Linked Post pill on non-root focal tweet
+    await appPage.keyboard.press('Escape');
+    await appPage.fill('#urlInput', tombId);
+    await appPage.click('#fetchBtn');
+    await expect(appPage.locator('#threadTimeline article')).toHaveCount(3);
+    await expect(appPage.locator('#threadTimeline')).toContainText('This post was deleted by the author.');
+    await expect(appPage.locator('#threadTimeline')).toContainText('Linked Post');
+  });
+
+  test('fails over cleanly from /2/thread to /2/status when thread endpoint returns 500', async ({ appPage }) => {
+    const id = '1990000000000000001';
+    const seenPaths = [];
+
+    await setupMockNetwork(appPage, {
+      fxHandler: (route) => {
+        const url = route.request().url();
+        seenPaths.push(new URL(url).pathname);
+        if (url.includes('/2/thread/')) {
+          return route.fulfill({ status: 500, contentType: 'application/json', body: '{}' });
+        }
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(fxV2TextOnly(id)),
+        });
+      },
+    });
+    await gotoApp(appPage);
+
+    await appPage.fill('#urlInput', id);
+    await appPage.click('#fetchBtn');
+
+    await expect(appPage.locator('#resultSection')).toBeVisible();
+    await expect(appPage.locator('#threadFallbackBanner')).toBeVisible();
+    await expect(appPage.locator('#threadTimeline')).toContainText('First paragraph with a link');
+    expect(seenPaths).toEqual([`/2/thread/${id}`, `/2/status/${id}`]);
+  });
+
+  test('persists threads and text-only posts in history and re-opens them offline', async ({ appPage }) => {
+    const threadId = '1990000000000000011';
+    const textId = '1990000000000000001';
+
+    await setupMockNetwork(appPage, {
+      fxHandler: (route) => {
+        const url = route.request().url();
+        const payload = url.includes(threadId) ? fxV2ThreadFromRoot(threadId) : fxV2TextOnly(textId);
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(payload),
+        });
+      },
+    });
+    await gotoApp(appPage);
+
+    // Load thread, return home, load text-only post, return home
+    await appPage.fill('#urlInput', threadId);
+    await appPage.click('#fetchBtn');
+    await expect(appPage.locator('#threadTimeline article')).toHaveCount(3);
+    await appPage.keyboard.press('Escape');
+
+    await appPage.fill('#urlInput', textId);
+    await appPage.click('#fetchBtn');
+    await expect(appPage.locator('#foundCountBadge')).toHaveText('Text Post');
+    await appPage.keyboard.press('Escape');
+
+    // Both saved in history with accurate badges
+    await expect(appPage.locator('#historyList')).toContainText('Thread (3)');
+    await expect(appPage.locator('#historyList')).toContainText('Text');
+
+    // Re-open saved thread directly from history without re-fetching
+    await appPage.locator('#historyList button', { hasText: 'Thread (3)' }).click();
+    await expect(appPage.locator('#threadBadge')).toBeVisible();
+    await expect(appPage.locator('#threadTimeline article')).toHaveCount(3);
   });
 });

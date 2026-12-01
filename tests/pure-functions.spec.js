@@ -241,4 +241,65 @@ test.describe('Pure helper functions', () => {
     expect(result.meta.duration).toBeGreaterThan(0.35);
     expect(result.meta.duration).toBeLessThan(0.65);
   });
+  test('normalizeFxThreadResponse unrolls v2 threads, formats, tombstones, and mixed media cleanly', async ({ appPage }) => {
+    const {
+      fxV2ThreadFromRoot,
+      fxV2ThreadWithTombstone,
+      fxV2MixedMedia,
+      fxV2PollAndArticle,
+    } = require('./fixtures/api-fixtures');
+
+    const res = await appPage.evaluate(
+      ({ threadPayload, tombPayload, mixedPayload, richPayload }) => {
+        const thread = normalizeFxThreadResponse(threadPayload, '1990000000000000011');
+        const tomb = normalizeFxThreadResponse(tombPayload, '1990000000000000033');
+        const mixed = normalizeFxThreadResponse(mixedPayload, '1990000000000000040');
+        const rich = normalizeFxThreadResponse(richPayload, '1990000000000000050');
+        return {
+          thread,
+          tomb,
+          mixed,
+          rich,
+          plainThread: formatThreadAsPlainText(thread),
+          counts: [
+            formatCompactCount(42),
+            formatCompactCount(12450),
+            formatCompactCount(1500000),
+          ],
+        };
+      },
+      {
+        threadPayload: fxV2ThreadFromRoot(),
+        tombPayload: fxV2ThreadWithTombstone(),
+        mixedPayload: fxV2MixedMedia(),
+        richPayload: fxV2PollAndArticle(),
+      }
+    );
+
+    expect(res.thread.isThread).toBe(true);
+    expect(res.thread.posts).toHaveLength(3);
+    expect(res.thread.posts[0].mediaKind).toBe('text');
+    expect(res.thread.posts[1].mediaKind).toBe('photos');
+    expect(res.thread.posts[2].mediaKind).toBe('video');
+    expect(res.thread.posts[2].videos[0].resolutions.map((r) => r.width)).toEqual([640, 1280]);
+    expect(res.thread.posts[2].videos[0].resolutions[1].exactBytes).toBe(3145728);
+
+    expect(res.tomb.isThread).toBe(true);
+    expect(res.tomb.posts).toHaveLength(3);
+    expect(res.tomb.posts[1].isTombstone).toBe(true);
+
+    expect(res.mixed.isThread).toBe(false);
+    expect(res.mixed.mediaKind).toBe('mixed');
+    expect(res.mixed.videos).toHaveLength(1);
+    expect(res.mixed.photos).toHaveLength(1);
+
+    expect(res.rich.poll.choices).toHaveLength(2);
+    expect(res.rich.article.title).toContain('Client-Side Media PWAs');
+    expect(res.rich.communityNote.text).toContain('FxEmbed v2');
+
+    expect(res.plainThread).toContain('Thread (3 posts)');
+    expect(res.plainThread).toContain('1/3:');
+    expect(res.plainThread).toContain('3/3:');
+    expect(res.counts).toEqual(['42', '12.4K', '1.5M']);
+  });
 });
