@@ -2029,15 +2029,23 @@
       document.getElementById('loadingSection').classList.remove('hidden');
 
       try {
-        const result = await fetchTweetData(
-          tweetDetails,
-          signal,
-          (badge, subtext) => {
-            document.getElementById('loadingStatusBadge').textContent = badge;
-            document.getElementById('loadingSubtext').textContent = subtext;
-          },
-          { allowSampleFallback: true }
-        );
+        let result;
+        try {
+          result = await fetchTweetData(
+            tweetDetails,
+            signal,
+            (badge, subtext) => {
+              document.getElementById('loadingStatusBadge').textContent = badge;
+              document.getElementById('loadingSubtext').textContent = subtext;
+            },
+            { allowSampleFallback: true }
+          );
+        } catch (fetchErr) {
+          if (signal.aborted || requestId !== activeRequestId) return;
+          console.error("Post fetch error:", fetchErr);
+          showErrorNotice('network');
+          return;
+        }
 
         if (requestId !== activeRequestId || signal.aborted || result.reason === 'aborted') return;
 
@@ -2045,17 +2053,20 @@
           currentTweetData = result.data;
           activeMediaOwner = null;
           activeVideoIndex = 0;
+          try {
+            renderTweetResults();
+          } catch (renderErr) {
+            console.error("Post render error:", renderErr);
+            document.getElementById('resultSection').classList.add('hidden');
+            showErrorNotice('render_error');
+            return;
+          }
           if (!result.data.isSampleFallback) {
             saveToHistory(result.data);
           }
-          renderTweetResults();
         } else {
           showErrorNotice(result.reason || 'not_found');
         }
-      } catch (err) {
-        if (signal.aborted || requestId !== activeRequestId) return;
-        console.error("Post load error:", err);
-        showErrorNotice('network');
       } finally {
         if (requestId === activeRequestId) {
           document.getElementById('loadingSection').classList.add('hidden');
@@ -2086,26 +2097,36 @@
       const { signal } = activeFetchController;
 
       try {
-        const result = await fetchTweetData(
-          { username: currentTweetData.authorHandle || 'i', id: currentTweetData.focalTweetId || currentTweetData.id },
-          signal,
-          null,
-          { allowSampleFallback: false }
-        );
+        let result;
+        try {
+          result = await fetchTweetData(
+            { username: currentTweetData.authorHandle || 'i', id: currentTweetData.focalTweetId || currentTweetData.id },
+            signal,
+            null,
+            { allowSampleFallback: false }
+          );
+        } catch {
+          if (!signal.aborted) showToast("Refresh failed — check connection", true);
+          return;
+        }
         if (signal.aborted) return;
 
         if (result.ok && result.data) {
           currentTweetData = result.data;
           activeMediaOwner = null;
           activeVideoIndex = 0;
+          try {
+            renderTweetResults();
+          } catch (renderErr) {
+            console.error("Refreshed post render error:", renderErr);
+            showToast("Could not display refreshed post", true);
+            return;
+          }
           saveToHistory(currentTweetData);
-          renderTweetResults();
           showToast("Post, thread & CDN links refreshed");
         } else {
           showToast("Could not refresh post right now", true);
         }
-      } catch {
-        if (!signal.aborted) showToast("Refresh failed — check connection", true);
       } finally {
         btn.disabled = false;
         icon.classList.remove('fa-spin');
@@ -2823,6 +2844,21 @@
       }
     }
 
+    function safeEncodeURIComponent(str) {
+      const text = String(str ?? '');
+      try {
+        return encodeURIComponent(text);
+      } catch {
+        const sanitized = typeof text.toWellFormed === 'function'
+          ? text.toWellFormed()
+          : Array.from(text, ch => {
+              const cp = ch.codePointAt(0);
+              return (cp >= 0xD800 && cp <= 0xDFFF) ? '\uFFFD' : ch;
+            }).join('');
+        return encodeURIComponent(sanitized);
+      }
+    }
+
     function appendLinkifiedPlainText(container, text) {
       if (!text) return;
       const tokenRegex = /(https:\/\/[^\s<>()]+|(?<![a-zA-Z0-9_])@[a-zA-Z0-9_]{1,15}|(?<![a-zA-Z0-9_])#[a-zA-Z0-9_]+)/g;
@@ -2856,7 +2892,7 @@
         } else if (token.startsWith('@')) {
           const handle = token.slice(1);
           const a = document.createElement('a');
-          a.href = `https://x.com/${encodeURIComponent(handle)}`;
+          a.href = `https://x.com/${safeEncodeURIComponent(handle)}`;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
           a.className = "text-xblue hover:underline font-medium";
@@ -2865,7 +2901,7 @@
         } else if (token.startsWith('#')) {
           const tag = token.slice(1);
           const a = document.createElement('a');
-          a.href = `https://x.com/hashtag/${encodeURIComponent(tag)}`;
+          a.href = `https://x.com/hashtag/${safeEncodeURIComponent(tag)}`;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
           a.className = "text-xblue hover:underline font-medium";
@@ -2885,88 +2921,95 @@
       const hasMedia = (post.videos?.length || 0) > 0 || (post.photos?.length || 0) > 0;
 
       if (post.rawText && typeof post.rawText.text === 'string' && Array.isArray(post.rawText.facets) && post.rawText.facets.length > 0) {
-        const fullStr = post.rawText.text;
-        const range = Array.isArray(post.rawText.displayTextRange) && post.rawText.displayTextRange.length === 2
-          ? post.rawText.displayTextRange
-          : [0, fullStr.length];
-        const rangeStart = Math.max(0, Math.min(Number(range[0]) || 0, fullStr.length));
-        const rangeEnd = Math.max(rangeStart, Math.min(Number(range[1]) || fullStr.length, fullStr.length));
+        try {
+          const codePoints = Array.from(post.rawText.text);
+          const cpLen = codePoints.length;
+          const sliceCodePoints = (start, end) => codePoints.slice(start, end).join('');
+          const range = Array.isArray(post.rawText.displayTextRange) && post.rawText.displayTextRange.length === 2
+            ? post.rawText.displayTextRange
+            : [0, cpLen];
+          const rangeStart = Math.max(0, Math.min(Number(range[0]) || 0, cpLen));
+          const rangeEnd = Math.max(rangeStart, Math.min(Number(range[1]) || cpLen, cpLen));
 
-        const facets = [...post.rawText.facets]
-          .filter(f => f && Array.isArray(f.indices) && f.indices.length === 2)
-          .sort((a, b) => a.indices[0] - b.indices[0]);
+          const facets = [...post.rawText.facets]
+            .filter(f => f && Array.isArray(f.indices) && f.indices.length === 2)
+            .sort((a, b) => (Number(a.indices[0]) || 0) - (Number(b.indices[0]) || 0));
 
-        let cursor = rangeStart;
-        facets.forEach(facet => {
-          const fStart = Math.max(rangeStart, Math.min(Number(facet.indices[0]) || 0, rangeEnd));
-          const fEnd = Math.max(fStart, Math.min(Number(facet.indices[1]) || 0, rangeEnd));
-          if (fStart < cursor || fStart === fEnd) return;
+          let cursor = rangeStart;
+          facets.forEach(facet => {
+            const fStart = Math.max(rangeStart, Math.min(Number(facet.indices[0]) || 0, rangeEnd));
+            const fEnd = Math.max(fStart, Math.min(Number(facet.indices[1]) || 0, rangeEnd));
+            if (fStart < cursor || fStart === fEnd) return;
 
-          if (fStart > cursor) {
-            container.appendChild(document.createTextNode(fullStr.slice(cursor, fStart)));
-          }
+            if (fStart > cursor) {
+              container.appendChild(document.createTextNode(sliceCodePoints(cursor, fStart)));
+            }
 
-          const slice = fullStr.slice(fStart, fEnd);
-          const fType = String(facet.type || '').toLowerCase();
+            const slice = sliceCodePoints(fStart, fEnd);
+            const fType = String(facet.type || '').toLowerCase();
 
-          if (fType === 'media' && hasMedia) {
-            // Omit redundant trailing t.co media URL since media is rendered inline
-          } else if (fType === 'url') {
-            const target = facet.replacement || facet.original || slice;
-            if (isSafeHttpsUrl(target)) {
+            if (fType === 'media' && hasMedia) {
+              // Omit redundant trailing t.co media URL since media is rendered inline
+            } else if (fType === 'url') {
+              const target = facet.replacement || facet.original || slice;
+              if (isSafeHttpsUrl(target)) {
+                const a = document.createElement('a');
+                a.href = target;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = "text-xblue hover:underline break-all";
+                a.textContent = facet.display || target.replace(/^https?:\/\//i, '');
+                container.appendChild(a);
+              } else {
+                container.appendChild(document.createTextNode(facet.display || slice));
+              }
+            } else if (fType === 'mention') {
+              const handle = slice.replace(/^@/, '');
               const a = document.createElement('a');
-              a.href = target;
+              a.href = `https://x.com/${safeEncodeURIComponent(handle)}`;
               a.target = '_blank';
               a.rel = 'noopener noreferrer';
-              a.className = "text-xblue hover:underline break-all";
-              a.textContent = facet.display || target.replace(/^https?:\/\//i, '');
+              a.className = "text-xblue hover:underline font-medium";
+              a.textContent = slice;
               container.appendChild(a);
+            } else if (fType === 'hashtag' || fType === 'cashtag') {
+              const cleanTag = slice.replace(/^[#$]/, '');
+              const a = document.createElement('a');
+              a.href = fType === 'hashtag'
+                ? `https://x.com/hashtag/${safeEncodeURIComponent(cleanTag)}`
+                : `https://x.com/search?q=${safeEncodeURIComponent(slice)}`;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.className = "text-xblue hover:underline font-medium";
+              a.textContent = slice;
+              container.appendChild(a);
+            } else if (fType === 'bold') {
+              const strong = document.createElement('strong');
+              strong.textContent = slice;
+              container.appendChild(strong);
+            } else if (fType === 'italic') {
+              const em = document.createElement('em');
+              em.textContent = slice;
+              container.appendChild(em);
             } else {
-              container.appendChild(document.createTextNode(facet.display || slice));
+              container.appendChild(document.createTextNode(slice));
             }
-          } else if (fType === 'mention') {
-            const handle = slice.replace(/^@/, '');
-            const a = document.createElement('a');
-            a.href = `https://x.com/${encodeURIComponent(handle)}`;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            a.className = "text-xblue hover:underline font-medium";
-            a.textContent = slice;
-            container.appendChild(a);
-          } else if (fType === 'hashtag' || fType === 'cashtag') {
-            const cleanTag = slice.replace(/^[#$]/, '');
-            const a = document.createElement('a');
-            a.href = fType === 'hashtag'
-              ? `https://x.com/hashtag/${encodeURIComponent(cleanTag)}`
-              : `https://x.com/search?q=${encodeURIComponent(slice)}`;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            a.className = "text-xblue hover:underline font-medium";
-            a.textContent = slice;
-            container.appendChild(a);
-          } else if (fType === 'bold') {
-            const strong = document.createElement('strong');
-            strong.textContent = slice;
-            container.appendChild(strong);
-          } else if (fType === 'italic') {
-            const em = document.createElement('em');
-            em.textContent = slice;
-            container.appendChild(em);
-          } else {
-            container.appendChild(document.createTextNode(slice));
+            cursor = fEnd;
+          });
+
+          if (cursor < rangeEnd) {
+            container.appendChild(document.createTextNode(sliceCodePoints(cursor, rangeEnd)));
           }
-          cursor = fEnd;
-        });
 
-        if (cursor < rangeEnd) {
-          container.appendChild(document.createTextNode(fullStr.slice(cursor, rangeEnd)));
+          // Trim trailing whitespace left if a media facet was stripped
+          while (container.lastChild && container.lastChild.nodeType === Node.TEXT_NODE && !container.lastChild.textContent.trim()) {
+            container.removeChild(container.lastChild);
+          }
+          return;
+        } catch (err) {
+          console.warn("Rich facet rendering failed — falling back to plain text:", err);
+          container.textContent = '';
         }
-
-        // Trim trailing whitespace left if a media facet was stripped
-        while (container.lastChild && container.lastChild.nodeType === Node.TEXT_NODE && !container.lastChild.textContent.trim()) {
-          container.removeChild(container.lastChild);
-        }
-        return;
       }
 
       if (post.text) {
@@ -6756,8 +6799,14 @@
           document.getElementById('inputSection').classList.add('hidden');
           document.getElementById('loadingSection').classList.add('hidden');
           document.getElementById('errorSection').classList.add('hidden');
-          renderTweetResults();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          try {
+            renderTweetResults();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } catch (renderErr) {
+            console.error("History post render error:", renderErr);
+            document.getElementById('resultSection').classList.add('hidden');
+            showErrorNotice('render_error');
+          }
         };
 
         const infoGroup = document.createElement('div');
@@ -6914,6 +6963,11 @@
           title: "Shortened t.co Link Detected",
           message: "t.co short links hide the Tweet ID. Open the link in your browser first, copy the full x.com/.../status/... URL, and paste it here.",
           icon: "fa-solid fa-link text-xl"
+        },
+        render_error: {
+          title: "Display Error",
+          message: "The post was fetched, but an unexpected error occurred while rendering it. Please try again or report this link.",
+          icon: "fa-solid fa-triangle-exclamation text-xl"
         }
       };
 

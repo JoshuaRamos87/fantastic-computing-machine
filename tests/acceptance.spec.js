@@ -22,6 +22,7 @@ const {
   fxV2ThreadWithTombstone,
   fxV2MixedMedia,
   fxV2PollAndArticle,
+  fxV2EmojiFacetsAndPhotos,
 } = require('./fixtures/api-fixtures');
 
 test.describe('Input & URL validation', () => {
@@ -994,5 +995,73 @@ test.describe('Post text, threads & rich content viewing', () => {
     await appPage.locator('#historyList button', { hasText: 'Thread (3)' }).click();
     await expect(appPage.locator('#threadBadge')).toBeVisible();
     await expect(appPage.locator('#threadTimeline article')).toHaveCount(3);
+  });
+
+  test('renders emoji-heavy posts with code-point facet indices and multiple photos without crashing', async ({ appPage }) => {
+    const id = '2133879975937986971';
+    await setupMockNetwork(appPage, {
+      fxHandler: (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(fxV2EmojiFacetsAndPhotos(id)),
+        }),
+    });
+    await gotoApp(appPage);
+
+    await appPage.fill('#urlInput', `https://x.com/cohaculatte_cos/status/${id}`);
+    await appPage.click('#fetchBtn');
+
+    await expect(appPage.locator('#errorSection')).toBeHidden();
+    await expect(appPage.locator('#resultSection')).toBeVisible();
+    await expect(appPage.locator('#foundCountBadge')).toHaveText('6 Photos Ready');
+    await expect(appPage.locator('#photoCountHeader')).toHaveText('6 Photos Found');
+    await expect(appPage.locator('#photoGalleryGrid img')).toHaveCount(6);
+
+    const postText = appPage.locator('[data-post-text="true"]').first();
+    await expect(postText).toContainText('初心者🔰一般人 学生レイヤーです👉🏻👈🏻');
+    await expect(postText).toContainText('#アコスタ万博記念公園');
+    await expect(postText).not.toContainText('https://t.co/h5fBCD5clN');
+    await expect(postText.locator(`a[href="https://x.com/hashtag/${encodeURIComponent('猫又おかゆ')}"]`)).toHaveText('#猫又おかゆ');
+    await expect(postText.locator(`a[href="https://x.com/hashtag/${encodeURIComponent('絵かゆ')}"]`)).toHaveText('#絵かゆ');
+    await expect(postText.locator(`a[href="https://x.com/hashtag/${encodeURIComponent('アコスタ万博記念公園')}"]`)).toHaveText('#アコスタ万博記念公園');
+
+    // Return home and reopen saved post from history
+    await appPage.keyboard.press('Escape');
+    await expect(appPage.locator('#historyList')).toContainText('6 Photos');
+    await appPage.locator('#historyList button', { hasText: '6 Photos' }).click();
+
+    await expect(appPage.locator('#errorSection')).toBeHidden();
+    await expect(appPage.locator('#resultSection')).toBeVisible();
+    await expect(appPage.locator('#photoGalleryGrid img')).toHaveCount(6);
+  });
+
+  test('reports client render errors as Display Error instead of Connection Failed', async ({ appPage }) => {
+    const id = '1990000000000000001';
+    await setupMockNetwork(appPage, {
+      fxHandler: (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(fxV2TextOnly(id)),
+        }),
+    });
+    await gotoApp(appPage);
+
+    await appPage.evaluate(() => {
+      renderTweetResults = () => {
+        throw new Error('Simulated render crash');
+      };
+    });
+
+    await appPage.fill('#urlInput', `https://x.com/writer/status/${id}`);
+    await appPage.click('#fetchBtn');
+
+    await expect(appPage.locator('#errorSection')).toBeVisible();
+    await expect(appPage.locator('#errorTitle')).toHaveText('Display Error');
+    await expect(appPage.locator('#errorTitle')).not.toHaveText('Connection Failed');
+    await expect(appPage.locator('#resultSection')).toBeHidden();
+    await expect(appPage.locator('#historySection')).toBeHidden();
+    await expect(appPage.locator('#historyList button')).toHaveCount(0);
   });
 });

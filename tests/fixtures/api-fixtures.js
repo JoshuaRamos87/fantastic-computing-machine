@@ -667,6 +667,111 @@ function fxV2PollAndArticle(id = '1990000000000000050') {
   };
 }
 
+function fxV2EmojiFacetsAndPhotos(id = '2133879975937986971') {
+  const visibleText =
+    '#フォロワー1万以下の神コスプレイヤー発掘したい \n' +
+    '猫又おかゆ/hololive\n\n' +
+    '何故か筋肉投稿？で一気に人気にものになってしまった 初心者🔰一般人 学生レイヤーです👉🏻👈🏻\n' +
+    ' #猫又おかゆ  #絵かゆ\n' +
+    '  #アコスタ万博記念公園';
+  const mediaShortUrl = 'https://t.co/h5fBCD5clN';
+  const rawStr = `${visibleText} ${mediaShortUrl}`;
+  const rawCps = Array.from(rawStr);
+  const visibleCpLen = Array.from(visibleText).length;
+
+  function cpRangeOf(token) {
+    const tokenCps = Array.from(token);
+    for (let i = 0; i <= rawCps.length - tokenCps.length; i++) {
+      if (tokenCps.every((cp, j) => rawCps[i + j] === cp)) {
+        return [i, i + tokenCps.length];
+      }
+    }
+    throw new Error(`Token not found in fixture: ${token}`);
+  }
+
+  const mediaRange = cpRangeOf(mediaShortUrl);
+  const photoIds = [
+    '2132359166455144448',
+    '2132359166476070912',
+    '2132359166476136449',
+    '2132359166480277504',
+    '2132359166480257024',
+    '2132359166476136448',
+  ];
+  const photos = photoIds.map((pid, idx) => ({
+    type: 'photo',
+    id: pid,
+    url: `${THUMB_URL}?photo=${idx + 1}`,
+    width: idx < 4 ? 1200 : 900,
+    height: idx < 4 ? 800 : 1200,
+  }));
+
+  const author = {
+    name: 'こはくラテ🍵💚ྀི｜Cosplayer',
+    screen_name: 'cohaculatte_cos',
+    avatar_url: AVATAR_URL,
+  };
+
+  const status = {
+    id,
+    url: `https://x.com/cohaculatte_cos/status/${id}`,
+    text: visibleText,
+    raw_text: {
+      text: rawStr,
+      display_text_range: [0, visibleCpLen],
+      facets: [
+        {
+          type: 'hashtag',
+          indices: cpRangeOf('#フォロワー1万以下の神コスプレイヤー発掘したい'),
+          original: 'フォロワー1万以下の神コスプレイヤー発掘したい',
+        },
+        {
+          type: 'hashtag',
+          indices: cpRangeOf('#猫又おかゆ'),
+          original: '猫又おかゆ',
+        },
+        {
+          type: 'hashtag',
+          indices: cpRangeOf('#絵かゆ'),
+          original: '絵かゆ',
+        },
+        {
+          type: 'hashtag',
+          indices: cpRangeOf('#アコスタ万博記念公園'),
+          original: 'アコスタ万博記念公園',
+        },
+        ...photoIds.map((pid, idx) => ({
+          type: 'media',
+          indices: mediaRange,
+          id: pid,
+          display: 'pic.x.com/h5fBCD5clN',
+          original: mediaShortUrl,
+          replacement: `https://x.com/cohaculatte_cos/status/${id}/photo/${idx + 1}`,
+        })),
+      ],
+    },
+    created_at: 'Fri Dec 18 11:00:06 +0000 2026',
+    created_timestamp: 1797591606,
+    likes: 682,
+    reposts: 37,
+    replies: 2,
+    views: 7121,
+    bookmarks: 128,
+    author,
+    media: {
+      all: photos,
+      photos,
+    },
+  };
+
+  return {
+    code: 200,
+    status,
+    thread: [status],
+    author,
+  };
+}
+
 module.exports = {
   AVATAR_URL,
   THUMB_URL,
@@ -685,4 +790,5 @@ module.exports = {
   fxV2ThreadWithTombstone,
   fxV2MixedMedia,
   fxV2PollAndArticle,
+  fxV2EmojiFacetsAndPhotos,
 };

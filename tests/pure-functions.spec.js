@@ -302,4 +302,93 @@ test.describe('Pure helper functions', () => {
     expect(res.plainThread).toContain('3/3:');
     expect(res.counts).toEqual(['42', '12.4K', '1.5M']);
   });
+
+  test('safeEncodeURIComponent and renderFormattedPostText handle emoji code-point offsets and lone surrogates safely', async ({ appPage }) => {
+    const { fxV2EmojiFacetsAndPhotos } = require('./fixtures/api-fixtures');
+
+    const res = await appPage.evaluate((emojiPayload) => {
+      const encodedNormal = safeEncodeURIComponent('猫又おかゆ');
+      const encodedEmoji = safeEncodeURIComponent('🔰👉🏻');
+      const encodedLoneLow = safeEncodeURIComponent('\uDC48test');
+      const encodedLoneHigh = safeEncodeURIComponent('test\uD83D');
+
+      const norm = normalizeFxThreadResponse(emojiPayload, '2133879975937986971');
+      const container = document.createElement('div');
+      renderFormattedPostText(container, norm);
+
+      const links = Array.from(container.querySelectorAll('a')).map((a) => ({
+        text: a.textContent,
+        href: a.getAttribute('href'),
+      }));
+
+      // Malformed facet object should fall back cleanly to plain-text linkification without throwing
+      const fallbackContainer = document.createElement('div');
+      const badPost = {
+        text: 'Fallback https://example.com #ok',
+        rawText: {
+          text: 'Hello',
+          displayTextRange: [0, 5],
+          facets: [
+            {
+              type: 'hashtag',
+              get indices() {
+                throw new Error('Malformed facet');
+              },
+            },
+          ],
+        },
+        videos: [],
+        photos: [],
+      };
+      renderFormattedPostText(fallbackContainer, badPost);
+      const fallbackLinks = Array.from(fallbackContainer.querySelectorAll('a')).map((a) => ({
+        text: a.textContent,
+        href: a.getAttribute('href'),
+      }));
+
+      return {
+        encodedNormal,
+        encodedEmoji,
+        encodedLoneLow,
+        encodedLoneHigh,
+        renderedText: container.textContent,
+        links,
+        fallbackText: fallbackContainer.textContent,
+        fallbackLinks,
+      };
+    }, fxV2EmojiFacetsAndPhotos());
+
+    expect(res.encodedNormal).toBe(encodeURIComponent('猫又おかゆ'));
+    expect(res.encodedEmoji).toBe(encodeURIComponent('🔰👉🏻'));
+    expect(res.encodedLoneLow).toBe(encodeURIComponent('\uFFFDtest'));
+    expect(res.encodedLoneHigh).toBe(encodeURIComponent('test\uFFFD'));
+
+    expect(res.renderedText).toContain('初心者🔰一般人 学生レイヤーです👉🏻👈🏻');
+    expect(res.renderedText).toContain('#アコスタ万博記念公園');
+    expect(res.renderedText).not.toContain('https://t.co/h5fBCD5clN');
+    expect(res.links).toEqual([
+      {
+        text: '#フォロワー1万以下の神コスプレイヤー発掘したい',
+        href: `https://x.com/hashtag/${encodeURIComponent('フォロワー1万以下の神コスプレイヤー発掘したい')}`,
+      },
+      {
+        text: '#猫又おかゆ',
+        href: `https://x.com/hashtag/${encodeURIComponent('猫又おかゆ')}`,
+      },
+      {
+        text: '#絵かゆ',
+        href: `https://x.com/hashtag/${encodeURIComponent('絵かゆ')}`,
+      },
+      {
+        text: '#アコスタ万博記念公園',
+        href: `https://x.com/hashtag/${encodeURIComponent('アコスタ万博記念公園')}`,
+      },
+    ]);
+
+    expect(res.fallbackText).toBe('Fallback example.com #ok');
+    expect(res.fallbackLinks).toEqual([
+      { text: 'example.com', href: 'https://example.com' },
+      { text: '#ok', href: 'https://x.com/hashtag/ok' },
+    ]);
+  });
 });
